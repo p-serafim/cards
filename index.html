@@ -72,7 +72,15 @@
   .face.today { border-color: #F97316; box-shadow: 0 4px 16px rgba(249,115,22,.25); }
   .face .meta { font-size: 12px; color: #A79FC4; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
   .face .assunto { font-weight: 800; font-size: 16px; line-height: 1.35; flex: 1; }
-  .face .tap { font-size: 13px; color: #7C3AED; font-weight: 800; margin-top: 10px; }
+  .virar-btn { display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 13px 16px; margin-top: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .virar-btn svg { flex: none; }
+  .face.front .virar-btn { animation: pulsar 1.8s ease-in-out infinite; }
+  @keyframes pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  .deck-card.anim-esq { animation: entrarEsq .25s ease; }
+  .deck-card.anim-dir { animation: entrarDir .25s ease; }
+  @keyframes entrarEsq { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes entrarDir { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+  .deck-hint { max-width: 640px; width: 100%; margin: 12px auto 0; text-align: center; font-size: 13px; color: #A79FC4; }
   .face .fato { font-size: 15px; line-height: 1.55; flex: 1; }
   .face .fato mark { background: #F59E0B; color: #1E1B2E; border-radius: 4px; padding: 0 3px; font-weight: 700; }
   .face .fonte { font-size: 12px; color: #A79FC4; margin-top: 10px; }
@@ -101,7 +109,7 @@
   .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 640px; width: 100%; margin: 0 auto; }
   .deck-head h3 { font-size: 17px; margin: 0; }
   .deck-fechar { background: #241B3D; border: 1.5px solid #3B2F63; color: #F3F0FF; border-radius: 999px; width: 44px; height: 44px; font: inherit; font-size: 18px; cursor: pointer; flex: none; }
-  .deck-area { flex: 1; overflow-y: auto; max-width: 640px; width: 100%; margin: 16px auto; display: flex; align-items: center; justify-content: center; }
+  .deck-area { flex: 1; overflow-y: auto; max-width: 640px; width: 100%; margin: 16px auto; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
   .deck-card { width: 100%; }
   .deck-foot { max-width: 640px; width: 100%; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
   .deck-foot .btn { flex: 1; }
@@ -147,6 +155,7 @@
       <span class="deck-contador" id="deckContador">1/3</span>
       <button class="btn primary" id="deckProximo" type="button">Próximo ▶</button>
     </div>
+    <div class="deck-hint">Arraste para o lado para trocar de card · Toque no card para virar</div>
   </div>
 
   <footer>App web publicado no GitHub Pages — dá para instalar na tela inicial e usar offline. Os cards novos entram aqui a cada nova publicação.</footer>
@@ -2055,10 +2064,10 @@
       '<div class="face front' + (isHoje ? ' today' : '') + '"><div class="stripe" style="background:' + cor + '"></div>' +
       '<div class="meta">' + esc(it.janela) + (isHoje ? ' · Hoje' : '') + '</div>' +
       '<div class="assunto">' + esc(it.assunto) + '</div>' +
-      '<div class="tap">Toque para virar</div></div>' +
+      '<div class="virar-btn" style="background:' + cor + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Virar para ver a resposta</div></div>' +
       '<div class="face back' + (isHoje ? ' today' : '') + '"><div class="stripe" style="background:' + cor + '"></div>' +
       '<div class="fato">' + destacar(it.fato) + '<div class="fonte">Fonte: ' + esc(it.fonte) + '</div></div>' +
-      '<div class="tap">Toque para voltar</div></div>' +
+      '<div class="virar-btn" style="background:' + cor + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Voltar para a pergunta</div></div>' +
       '</div></div>';
   }
   function janelas() {
@@ -2122,12 +2131,13 @@
     save(); atualizarHero(); syncHeights();
   }
   var deckWin = null, deckIdx = 0;
-  function renderDeck() {
+  function renderDeck(dir) {
     var w = deckWin;
     document.getElementById('deckTitulo').textContent = w.disciplina + ' · ' + w.janela;
     var area = document.getElementById('deckArea');
     area.innerHTML = w.cards.map(function (c, i) {
-      return '<div class="deck-card" data-i="' + i + '" style="display:' + (i === deckIdx ? 'block' : 'none') + '">' + cardHTML(c, w.data === hojeStr()) + '</div>';
+      var anim = (i === deckIdx && dir) ? (dir > 0 ? ' anim-esq' : ' anim-dir') : '';
+      return '<div class="deck-card' + anim + '" data-i="' + i + '" style="display:' + (i === deckIdx ? 'block' : 'none') + '">' + cardHTML(c, w.data === hojeStr()) + '</div>';
     }).join('');
     document.getElementById('deckContador').textContent = (deckIdx + 1) + '/' + w.cards.length;
     document.getElementById('deckAnterior').disabled = deckIdx === 0;
@@ -2153,7 +2163,7 @@
   function deckIr(dir) {
     var n = deckIdx + dir;
     if (!deckWin || n < 0 || n >= deckWin.cards.length) return;
-    deckIdx = n; renderDeck(); syncHeights();
+    deckIdx = n; renderDeck(dir); syncHeights();
   }
   document.getElementById('trilha').addEventListener('click', function (e) {
     var no = e.target.closest('.no');
@@ -2165,12 +2175,45 @@
     if (no && !no.classList.contains('travado')) { e.preventDefault(); abrirDeck(no.getAttribute('data-k')); }
   });
   var deckArea = document.getElementById('deckArea');
-  var startX = 0, startY = 0, ignorarClique = false;
-  deckArea.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY; }, { passive: true });
-  deckArea.addEventListener('touchend', function (e) {
-    var t = e.changedTouches[0], dx = t.clientX - startX, dy = t.clientY - startY;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { ignorarClique = true; deckIr(dx < 0 ? 1 : -1); setTimeout(function () { ignorarClique = false; }, 80); }
-  }, { passive: true });
+  var ignorarClique = false;
+  var dragX = 0, dragY = 0, arrastando = false, arrasteAtivo = false;
+  function cardVisivel() { return deckArea.querySelector('.deck-card'); }
+  deckArea.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragX = e.clientX; dragY = e.clientY; arrastando = false; arrasteAtivo = true;
+  });
+  deckArea.addEventListener('pointermove', function (e) {
+    if (!arrasteAtivo) return;
+    var dx = e.clientX - dragX, dy = e.clientY - dragY;
+    if (!arrastando && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) arrastando = true;
+    if (arrastando) {
+      var card = cardVisivel();
+      if (card) { card.style.transition = 'none'; card.style.transform = 'translateX(' + (dx * 0.6) + 'px)'; }
+    }
+  });
+  function fimArraste(e) {
+    if (!arrasteAtivo) return;
+    arrasteAtivo = false;
+    var dx = e.clientX - dragX;
+    var card = cardVisivel();
+    if (arrastando && card) {
+      ignorarClique = true; setTimeout(function () { ignorarClique = false; }, 150);
+      var dir = dx < 0 ? 1 : -1;
+      var pode = (dir > 0 && deckIdx < deckWin.cards.length - 1) || (dir < 0 && deckIdx > 0);
+      if (Math.abs(dx) > 80 && pode) {
+        card.style.transition = 'transform .18s ease, opacity .18s ease';
+        card.style.transform = 'translateX(' + (dx < 0 ? -140 : 140) + '%)';
+        card.style.opacity = '0';
+        setTimeout(function () { deckIr(dir); }, 180);
+      } else {
+        card.style.transition = 'transform .2s ease';
+        card.style.transform = '';
+      }
+    }
+    arrastando = false;
+  }
+  deckArea.addEventListener('pointerup', fimArraste);
+  deckArea.addEventListener('pointercancel', fimArraste);
   deckArea.addEventListener('click', function (e) {
     if (ignorarClique) return;
     var flip = e.target.closest('.flip');
