@@ -68,6 +68,29 @@
   .win { display: none; text-align: center; border: 2px solid #F59E0B; background: #3B2F63; border-radius: 16px; padding: 16px; margin: 18px 0; font-weight: 800; color: #FDE68A; }
   .win.show { display: block; }
   .empty { color: #A79FC4; font-size: 14px; padding: 10px 2px; }
+  /* ---------- Trilha da missão ---------- */
+  .trilha { position: relative; margin: 8px 0 8px 6px; padding-left: 30px; }
+  .trilha::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 3px; border-radius: 999px; background: linear-gradient(#7C3AED, #D946EF, #F97316); opacity: .55; }
+  .no { position: relative; background: #241B3D; border: 1.5px solid #3B2F63; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; cursor: pointer; }
+  .no.hoje { border-color: #F97316; box-shadow: 0 0 0 3px rgba(249,115,22,.28); }
+  .no.travado { opacity: .55; cursor: default; }
+  .ponto { position: absolute; left: -29px; top: 20px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #171226; box-shadow: 0 0 0 2px #3B2F63; }
+  .no-meta { font-size: 12px; color: #A79FC4; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .hoje-tag { color: #fff; background: #F97316; border-radius: 999px; padding: 2px 8px; font-size: 11px; letter-spacing: .02em; }
+  .no-disc { font-weight: 800; font-size: 16px; margin: 3px 0; }
+  .no-status { font-size: 13px; color: #A79FC4; }
+  /* ---------- Baralho ---------- */
+  .deck { position: fixed; inset: 0; z-index: 50; background: rgba(10,6,24,.94); display: flex; flex-direction: column; padding: 16px; }
+  .deck[hidden] { display: none; }
+  .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 640px; width: 100%; margin: 0 auto; }
+  .deck-head h3 { font-size: 17px; margin: 0; }
+  .deck-fechar { background: #241B3D; border: 1.5px solid #3B2F63; color: #F3F0FF; border-radius: 999px; width: 44px; height: 44px; font: inherit; font-size: 18px; cursor: pointer; flex: none; }
+  .deck-area { flex: 1; overflow-y: auto; max-width: 640px; width: 100%; margin: 16px auto; }
+  .deck-foot { max-width: 640px; width: 100%; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+  .deck-foot .btn { flex: 1; }
+  .deck-foot .btn:disabled { opacity: .4; cursor: default; }
+  .deck-contador { font-weight: 800; min-width: 48px; text-align: center; }
+  .deck-card .flip, .deck-card .flip-inner { min-height: 220px; }
   footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #3B2F63; color: #A79FC4; font-size: 13px; text-align: center; }
 </style>
 </head>
@@ -109,21 +132,26 @@
 
   <div class="tools">
     <select id="filtro" aria-label="Filtrar por disciplina"></select>
-    <button class="btn" id="shuffle" type="button">Embaralhar</button>
-    <button class="btn" id="revealAll" type="button">Revelar todos</button>
+    <button class="btn" id="inicio" type="button">Começar do início</button>
+    <button class="btn primary" id="irHoje" type="button">Ir para hoje</button>
   </div>
 
-  <h2 class="section">Cards de hoje<span class="today-badge">Hoje</span></h2>
-  <p class="section-note">Os cards liberados de hoje, em destaque. Toque para virar e revelar o fato.</p>
-  <div id="hoje"></div>
+  <h2 class="section">Trilha da missão</h2>
+  <p class="section-note">Cada estação é uma janela de 3 cards. Toque numa estação liberada para abrir o baralho daquele dia — inclusive as que já passaram, para revisar. As próximas ficam com cadeado até a liberação.</p>
+  <div class="trilha" id="trilha"></div>
 
-  <h2 class="section">Todos os cards liberados</h2>
-  <p class="section-note">Organizados por disciplina, em ordem cronológica. Cada card revelado soma 10 XP.</p>
-  <div id="liberados"></div>
-
-  <h2 class="section">Próximas missões</h2>
-  <p class="section-note">Programação das janelas futuras — só disciplina e data. O fato fica escondido até a liberação. Ritmo: manhã ~08h, tarde ~12h15, noite ~21h, 3 cards por janela.</p>
-  <div id="proximos"></div>
+  <div class="deck" id="deck" hidden>
+    <div class="deck-head">
+      <h3 id="deckTitulo">—</h3>
+      <button class="deck-fechar" id="deckFechar" type="button" aria-label="Fechar baralho">✕</button>
+    </div>
+    <div class="deck-area" id="deckArea"></div>
+    <div class="deck-foot">
+      <button class="btn" id="deckAnterior" type="button">◀ Anterior</button>
+      <span class="deck-contador" id="deckContador">1/3</span>
+      <button class="btn primary" id="deckProximo" type="button">Próximo ▶</button>
+    </div>
+  </div>
 
   <footer>App web publicado no GitHub Pages — dá para instalar na tela inicial e usar offline. Os cards novos entram aqui a cada nova publicação.</footer>
 </div>
@@ -651,7 +679,6 @@
     document.getElementById('nextWindowDisc').textContent = janelaHoje ? ('Disciplina: ' + janelaHoje.disciplina) : 'Consulte a programação abaixo.';
   }
 
-  var embaralhado = false;
   function cardHTML(it, isHoje) {
     var cor = cores[it.disciplina] || '#7C3AED';
     var id = cardId(it), aberto = !!revelados[id];
@@ -666,45 +693,39 @@
       '<div class="tap">Toque para voltar</div></div>' +
       '</div></div>';
   }
-  function gruposHTML(lista, comFlip, isHoje) {
-    var grupos = {}, ordem = [];
-    lista.slice().sort(ordenar).forEach(function (it) {
-      if (!grupos[it.disciplina]) { grupos[it.disciplina] = []; ordem.push(it.disciplina); }
-      grupos[it.disciplina].push(it);
+  function janelas() {
+    var map = {}, ordem = [];
+    liberados.forEach(function (c) {
+      var k = c.data + '|' + c.janela;
+      if (!map[k]) { map[k] = { data: c.data, janela: c.janela, disciplina: c.disciplina, cards: [], liberada: true }; ordem.push(k); }
+      map[k].cards.push(c);
     });
-    return ordem.map(function (d) {
-      var cor = cores[d] || '#7C3AED';
-      var out = '<div class="group"><h3><span class="dot" style="background:' + cor + '"></span>' + esc(d) +
-        ' <span class="count">· ' + grupos[d].length + (comFlip ? ' card' + (grupos[d].length > 1 ? 's' : '') : ' janela' + (grupos[d].length > 1 ? 's' : '')) + '</span></h3><div class="cards">';
-      grupos[d].forEach(function (it) {
-        if (comFlip) { out += cardHTML(it, isHoje); }
-        else {
-          out += '<div class="locked"><div class="meta">' + esc(it.data) + ' · ' + esc(it.janela) + '</div>' +
-            '<div class="assunto">' + esc(d) + ' — 3 cards</div>' +
-            '<div class="lock">Não liberado</div></div>';
-        }
-      });
-      return out + '</div></div>';
-    }).join('');
+    prog.forEach(function (p) {
+      var k = p.data + '|' + p.janela;
+      if (!map[k]) { map[k] = { data: p.data, janela: p.janela, disciplina: p.disciplina, cards: [], liberada: false }; ordem.push(k); }
+    });
+    return ordem.map(function (k) { return map[k]; }).sort(ordenar);
   }
+  function horaJanela(j) { return j === 'manhã' ? '08:00' : (j === 'tarde' ? '12:15' : '21:00'); }
 
-  function render() {
-    var f = filtro.value;
-    function filtrar(lista) {
-      var arr = lista.slice().sort(ordenar);
-      if (embaralhado) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } }
-      return f ? arr.filter(function (it) { return it.disciplina === f; }) : arr;
-    }
-    var hoje = hojeStr();
-    var deHoje = filtrar(liberados).filter(function (c) { return c.data === hoje; });
-    document.getElementById('hoje').innerHTML = deHoje.length
-      ? '<div class="cards">' + deHoje.map(function (it) { return cardHTML(it, true); }).join('') + '</div>'
-      : '<p class="empty">Nenhum card liberado hoje ainda. Veja as próximas missões abaixo.</p>';
-    var lib = filtrar(liberados);
-    document.getElementById('liberados').innerHTML = lib.length ? gruposHTML(lib, true, false) : '<p class="empty">Nenhum card liberado para essa disciplina.</p>';
-    var prox = filtrar(prog);
-    document.getElementById('proximos').innerHTML = prox.length ? gruposHTML(prox, false, false) : '<p class="empty">Nenhum card programado no momento.</p>';
-    atualizarHero(); syncHeights();
+  function renderTrilha() {
+    var f = filtro.value, hoje = hojeStr();
+    var lista = janelas().filter(function (w) { return !f || w.disciplina === f; });
+    var html = '';
+    lista.forEach(function (w) {
+      var cor = cores[w.disciplina] || '#7C3AED';
+      var isHoje = w.data === hoje;
+      var rev = w.cards.filter(function (c) { return revelados[cardId(c)]; }).length;
+      var total = w.cards.length;
+      var status = !w.liberada ? 'Não liberada' : (total > 0 && rev >= total ? 'Concluída · Toque para revisar o baralho' : rev + '/' + total + ' revelados · Toque para abrir o baralho');
+      html += '<div class="no' + (isHoje ? ' hoje' : '') + (!w.liberada ? ' travado' : '') + '" data-k="' + esc(w.data + '|' + w.janela) + '" tabindex="0" role="button" aria-label="' + esc(w.disciplina + ' ' + w.data + ' ' + w.janela) + '">' +
+        '<span class="ponto" style="background:' + (w.liberada ? cor : '#4B4364') + '"></span>' +
+        '<div class="no-meta">' + esc(w.data) + ' · ' + esc(w.janela) + (isHoje ? ' · <span class="hoje-tag">Hoje</span>' : '') + '</div>' +
+        '<div class="no-disc">' + esc(w.disciplina) + '</div>' +
+        '<div class="no-status">' + (w.liberada ? status : 'Libera às ' + horaJanela(w.janela) + ' · fato escondido até lá') + '</div></div>';
+    });
+    document.getElementById('trilha').innerHTML = html || '<p class="empty">Nenhuma janela para essa disciplina.</p>';
+    atualizarHero();
   }
 
   function alturaConteudo(face) {
@@ -719,7 +740,8 @@
       var front = flip.querySelector('.front'), back = flip.querySelector('.back');
       if (!front || !back) return;
       var face = flip.classList.contains('open') ? back : front;
-      flip.style.height = Math.max(168, alturaConteudo(face)) + 'px';
+      var piso = flip.closest('.deck-card') ? 220 : 168;
+      flip.style.height = Math.max(piso, alturaConteudo(face)) + 'px';
     });
   }
   function aoVirar(flip) {
@@ -731,47 +753,98 @@
     } else { delete revelados[id]; }
     save(); atualizarHero(); syncHeights();
   }
-  ['hoje', 'liberados'].forEach(function (secId) {
-    var sec = document.getElementById(secId);
-    sec.addEventListener('click', function (e) {
-      var flip = e.target.closest('.flip');
-      if (flip) aoVirar(flip);
-    });
-    sec.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      var flip = e.target.closest('.flip');
-      if (flip) { e.preventDefault(); aoVirar(flip); }
-    });
+  var deckWin = null, deckIdx = 0;
+  function renderDeck() {
+    var w = deckWin;
+    document.getElementById('deckTitulo').textContent = w.disciplina + ' · ' + w.data + ' · ' + w.janela;
+    var area = document.getElementById('deckArea');
+    area.innerHTML = w.cards.map(function (c, i) {
+      return '<div class="deck-card" data-i="' + i + '" style="display:' + (i === deckIdx ? 'block' : 'none') + '">' + cardHTML(c, w.data === hojeStr()) + '</div>';
+    }).join('');
+    document.getElementById('deckContador').textContent = (deckIdx + 1) + '/' + w.cards.length;
+    document.getElementById('deckAnterior').disabled = deckIdx === 0;
+    document.getElementById('deckProximo').disabled = deckIdx === w.cards.length - 1;
+  }
+  function abrirDeck(chave) {
+    var w = null;
+    janelas().forEach(function (x) { if (x.data + '|' + x.janela === chave) w = x; });
+    if (!w || !w.liberada) return;
+    deckWin = w; deckIdx = 0;
+    for (var i = 0; i < w.cards.length; i++) { if (!revelados[cardId(w.cards[i])]) { deckIdx = i; break; } }
+    renderDeck();
+    document.getElementById('deck').hidden = false;
+    document.body.style.overflow = 'hidden';
+    syncHeights();
+  }
+  function fecharDeck() {
+    document.getElementById('deck').hidden = true;
+    document.body.style.overflow = '';
+    deckWin = null;
+    renderTrilha();
+  }
+  function deckIr(dir) {
+    var n = deckIdx + dir;
+    if (!deckWin || n < 0 || n >= deckWin.cards.length) return;
+    deckIdx = n; renderDeck(); syncHeights();
+  }
+  document.getElementById('trilha').addEventListener('click', function (e) {
+    var no = e.target.closest('.no');
+    if (no && !no.classList.contains('travado')) abrirDeck(no.getAttribute('data-k'));
   });
-  document.getElementById('revealAll').addEventListener('click', function () {
-    var flips = document.querySelectorAll('#hoje .flip, #liberados .flip');
-    var abertos = document.querySelectorAll('#hoje .flip.open, #liberados .flip.open').length;
-    var abrir = abertos < flips.length;
-    var vistos = {};
-    flips.forEach(function (flip) {
-      flip.classList.toggle('open', abrir);
-      var id = flip.getAttribute('data-id');
-      if (abrir && !vistos[id]) { revelados[id] = true; vistos[id] = true; }
-      if (!abrir) delete revelados[id];
-    });
-    if (abrir) diasEstudo[hojeStr()] = true;
-    save(); atualizarHero(); syncHeights();
-    this.textContent = abrir ? 'Ocultar todos' : 'Revelar todos';
+  document.getElementById('trilha').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var no = e.target.closest('.no');
+    if (no && !no.classList.contains('travado')) { e.preventDefault(); abrirDeck(no.getAttribute('data-k')); }
   });
-  document.getElementById('shuffle').addEventListener('click', function () {
-    embaralhado = !embaralhado;
-    this.textContent = embaralhado ? 'Ordem cronológica' : 'Embaralhar';
-    render();
+  var deckArea = document.getElementById('deckArea');
+  var startX = 0, startY = 0, ignorarClique = false;
+  deckArea.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY; }, { passive: true });
+  deckArea.addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0], dx = t.clientX - startX, dy = t.clientY - startY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { ignorarClique = true; deckIr(dx < 0 ? 1 : -1); setTimeout(function () { ignorarClique = false; }, 80); }
+  }, { passive: true });
+  deckArea.addEventListener('click', function (e) {
+    if (ignorarClique) return;
+    var flip = e.target.closest('.flip');
+    if (flip) aoVirar(flip);
+  });
+  deckArea.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var flip = e.target.closest('.flip');
+    if (flip) { e.preventDefault(); aoVirar(flip); }
+  });
+  document.getElementById('deckAnterior').addEventListener('click', function () { deckIr(-1); });
+  document.getElementById('deckProximo').addEventListener('click', function () { deckIr(1); });
+  document.getElementById('deckFechar').addEventListener('click', fecharDeck);
+  document.getElementById('deck').addEventListener('click', function (e) { if (e.target === this) fecharDeck(); });
+  document.addEventListener('keydown', function (e) {
+    if (!deckWin) return;
+    if (e.key === 'Escape') fecharDeck();
+    else if (e.key === 'ArrowLeft') deckIr(-1);
+    else if (e.key === 'ArrowRight') deckIr(1);
+  });
+  document.getElementById('inicio').addEventListener('click', function () {
+    var primeiro = document.querySelector('#trilha .no');
+    if (primeiro) primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('irHoje').addEventListener('click', function () {
+    var hoje = document.querySelector('#trilha .no.hoje') || document.querySelector('#trilha .no');
+    if (hoje) hoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
   document.getElementById('continuar').addEventListener('click', function () {
-    var alvo = document.querySelector('#hoje .flip:not(.open), #liberados .flip:not(.open)');
-    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    else document.getElementById('proximos').scrollIntoView({ behavior: 'smooth' });
+    var ws = janelas();
+    for (var i = 0; i < ws.length; i++) {
+      if (ws[i].liberada && ws[i].cards.some(function (c) { return !revelados[cardId(c)]; })) { abrirDeck(ws[i].data + '|' + ws[i].janela); return; }
+    }
+    var hoje = document.querySelector('#trilha .no.hoje');
+    if (hoje) hoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-  filtro.addEventListener('change', render);
+  filtro.addEventListener('change', renderTrilha);
   var resizeT;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(syncHeights, 150); });
-  render();
+  renderTrilha();
+  var hojeNo = document.querySelector('#trilha .no.hoje');
+  if (hojeNo) hojeNo.scrollIntoView({ block: 'center' });
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
