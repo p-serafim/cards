@@ -4,69 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cards de Memorização PRF</title>
+<link rel="alternate" type="application/rss+xml" title="Cards de Memorização PRF" href="feed.xml">
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fafafa; color: #1a1a1a; line-height: 1.5; }
-  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e8e8e8; } }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
-  header { margin-bottom: 8px; }
-  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.02em; }
-  .sub { color: #666; margin: 0 0 18px; font-size: 15px; }
-  @media (prefers-color-scheme: dark) { .sub { color: #aaa; } }
-  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-  .stat { border: 1px solid #ddd; border-radius: 999px; padding: 4px 12px; font-size: 13px; background: #fff; }
-  @media (prefers-color-scheme: dark) { .stat { border-color: #333; background: #1e1e1e; } }
-  .filters { display: flex; gap: 8px; margin-bottom: 26px; flex-wrap: wrap; }
-  select, button.reveal-all { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: inherit; cursor: pointer; }
-  @media (prefers-color-scheme: dark) { select, button.reveal-all { border-color: #444; background: #1e1e1e; } }
-  h2.section { font-size: 19px; margin: 30px 0 4px; padding-bottom: 8px; border-bottom: 2px solid #1a1a1a; }
-  @media (prefers-color-scheme: dark) { h2.section { border-color: #e8e8e8; } }
-  .section-note { color: #666; font-size: 14px; margin: 6px 0 14px; }
-  @media (prefers-color-scheme: dark) { .section-note { color: #aaa; } }
-  .group { margin-bottom: 22px; }
-  .group h3 { font-size: 16px; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f1f5f9; line-height: 1.5; }
+  @media (prefers-color-scheme: light) { body { background: #f1f5f9; color: #0f172a; } }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 26px 16px 56px; }
+  header { text-align: center; margin-bottom: 6px; }
+  .badge-top { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fbbf24; border: 1px solid #fbbf24; border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: #94a3b8; margin: 0 0 20px; font-size: 15px; }
+  @media (prefers-color-scheme: light) { .sub { color: #64748b; } }
+  .rank { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 16px; padding: 16px 18px; margin-bottom: 20px; }
+  @media (prefers-color-scheme: light) { .rank { background: linear-gradient(135deg, #ffffff, #e2e8f0); border-color: #cbd5e1; } }
+  .rank .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .rank .patente { font-size: 20px; font-weight: 800; }
+  .rank .xp { font-size: 14px; color: #fbbf24; font-weight: 700; }
+  .bar { height: 10px; border-radius: 999px; background: #334155; margin-top: 10px; overflow: hidden; }
+  @media (prefers-color-scheme: light) { .bar { background: #cbd5e1; } }
+  .bar > div { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24); transition: width .5s ease; }
+  .rank .next { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+  @media (prefers-color-scheme: light) { .rank .next { color: #64748b; } }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .stat { border: 1px solid #334155; border-radius: 999px; padding: 4px 12px; font-size: 13px; background: rgba(255,255,255,.04); }
+  @media (prefers-color-scheme: light) { .stat { border-color: #cbd5e1; background: #fff; } }
+  .tools { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center; }
+  select, .btn { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 999px; border: 1px solid #475569; background: #1e293b; color: #f1f5f9; cursor: pointer; }
+  @media (prefers-color-scheme: light) { select, .btn { border-color: #cbd5e1; background: #fff; color: #0f172a; } }
+  .btn.primary { background: #f59e0b; border-color: #f59e0b; color: #1a1a1a; font-weight: 700; }
+  .btn.bell { border-color: #f59e0b; color: #fbbf24; font-weight: 700; text-decoration: none; display: inline-block; }
+  h2.section { font-size: 20px; margin: 30px 0 4px; }
+  .section-note { color: #94a3b8; font-size: 14px; margin: 4px 0 16px; }
+  @media (prefers-color-scheme: light) { .section-note { color: #64748b; } }
+  .group { margin-bottom: 24px; }
+  .group h3 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
   .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
-  .group .count { color: #888; font-weight: 400; font-size: 13px; }
-  .card { border-top: 1px solid #e3e3e3; padding: 12px 2px; }
-  @media (prefers-color-scheme: dark) { .card { border-color: #2c2c2c; } }
-  .card .meta { font-size: 13px; color: #777; margin-bottom: 2px; }
-  @media (prefers-color-scheme: dark) { .card .meta { color: #999; } }
-  .card .assunto { font-weight: 600; font-size: 15px; }
-  .card .fato { display: none; margin-top: 10px; padding: 12px 14px; border-left: 3px solid #999; background: #f2f2f2; border-radius: 0 8px 8px 0; font-size: 15px; }
-  @media (prefers-color-scheme: dark) { .card .fato { background: #1e1e1e; } }
-  .card.open .fato { display: block; }
-  .card .fonte { display: block; margin-top: 8px; font-size: 13px; color: #666; }
-  @media (prefers-color-scheme: dark) { .card .fonte { color: #aaa; } }
-  .reveal { margin-top: 8px; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1.5px solid #999; background: transparent; color: #555; cursor: pointer; }
-  @media (prefers-color-scheme: dark) { .reveal { color: #ccc; } }
-  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid #bbb; color: #777; margin-left: 6px; vertical-align: middle; }
-  @media (prefers-color-scheme: dark) { .badge { border-color: #555; color: #aaa; } }
-  .empty { color: #777; font-size: 14px; padding: 10px 2px; }
-  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #e3e3e3; color: #888; font-size: 13px; }
-  @media (prefers-color-scheme: dark) { footer { border-color: #2c2c2c; } }
+  .group .count { color: #94a3b8; font-weight: 400; font-size: 13px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .flip { perspective: 900px; cursor: pointer; min-height: 148px; }
+  .flip-inner { position: relative; width: 100%; height: 100%; min-height: 148px; transform-style: preserve-3d; transition: transform .45s ease; }
+  .flip.open .flip-inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; }
+  .face.front { border: 1px solid #334155; background: #1e293b; }
+  @media (prefers-color-scheme: light) { .face.front { border-color: #cbd5e1; background: #fff; } }
+  .face.back { transform: rotateY(180deg); border: 1px solid #334155; background: #0f172a; }
+  @media (prefers-color-scheme: light) { .face.back { border-color: #cbd5e1; background: #fffbeb; } }
+  .face .meta { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+  .face .assunto { font-weight: 700; font-size: 15px; flex: 1; }
+  .face .tap { font-size: 12px; color: #fbbf24; font-weight: 700; margin-top: 8px; }
+  .face .fato { font-size: 14px; flex: 1; overflow-y: auto; }
+  .face .fonte { font-size: 12px; color: #94a3b8; margin-top: 8px; }
+  .face .stripe { height: 5px; border-radius: 999px; margin-bottom: 10px; }
+  .locked { border: 1px dashed #475569; border-radius: 14px; padding: 14px; min-height: 96px; display: flex; flex-direction: column; justify-content: center; }
+  .locked .meta { font-size: 12px; color: #94a3b8; }
+  .locked .assunto { font-weight: 700; font-size: 15px; margin-top: 2px; }
+  .locked .lock { font-size: 12px; color: #fbbf24; font-weight: 700; margin-top: 6px; }
+  .win { display: none; text-align: center; border: 1px solid #f59e0b; background: rgba(245, 158, 11, .12); border-radius: 14px; padding: 16px; margin: 18px 0; font-weight: 700; }
+  .win.show { display: block; }
+  .notify { border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-top: 30px; background: rgba(255,255,255,.03); }
+  @media (prefers-color-scheme: light) { .notify { border-color: #cbd5e1; background: #fff; } }
+  .notify h3 { margin: 0 0 6px; font-size: 16px; }
+  .notify p { margin: 0 0 12px; font-size: 14px; color: #94a3b8; }
+  @media (prefers-color-scheme: light) { .notify p { color: #64748b; } }
+  .empty { color: #94a3b8; font-size: 14px; padding: 10px 2px; }
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #334155; color: #64748b; font-size: 13px; text-align: center; }
+  @media (prefers-color-scheme: light) { footer { border-color: #cbd5e1; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Cards de Memorização PRF</h1>
-    <p class="sub">Fatos de alto rendimento para a prova objetiva — toque para revelar.</p>
-    <div class="stats" id="stats"></div>
+    <span class="badge-top">Missão PRF 2027</span>
+    <h1>Cards de Memorização</h1>
+    <p class="sub">Vire os cards, domine os fatos e suba de patente.</p>
   </header>
 
-  <div class="filters">
+  <div class="rank">
+    <div class="row"><span class="patente" id="patente">Recruta</span><span class="xp" id="xp">0 XP</span></div>
+    <div class="bar"><div id="barfill"></div></div>
+    <div class="next" id="next">Revele 1 card para virar Aspirante.</div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="win" id="win">Missão cumprida! Você revelou todos os cards liberados. Próxima patente: Inspetor da PRF.</div>
+
+  <div class="tools">
     <select id="filtro" aria-label="Filtrar por disciplina"></select>
-    <button class="reveal-all" id="revealAll" type="button">Revelar todos</button>
+    <button class="btn" id="shuffle" type="button">Embaralhar</button>
+    <button class="btn" id="revealAll" type="button">Revelar todos</button>
   </div>
 
   <h2 class="section">Cards liberados</h2>
-  <p class="section-note">Os cards já enviados, organizados por disciplina em ordem cronológica.</p>
+  <p class="section-note">Toque no card para virar e revelar o fato. Cada card revelado soma 10 XP.</p>
   <div id="liberados"></div>
 
-  <h2 class="section">Próximos cards</h2>
+  <h2 class="section">Próximas missões</h2>
   <p class="section-note">Programação das janelas futuras — só disciplina e data. O fato fica escondido até a liberação. Ritmo: manhã ~08h, tarde ~12h15, noite ~21h, 3 cards por janela.</p>
   <div id="proximos"></div>
+
+  <div class="notify">
+    <h3>Receber aviso de card novo</h3>
+    <p>Acompanhe pelo feed RSS: cada card novo publicado aparece no seu leitor de feed. Notificação push direto no navegador precisa de um serviço à parte (OneSignal, gratuito) — é só configurar uma vez.</p>
+    <a class="btn bell" href="feed.xml" target="_blank" rel="noopener">Seguir pelo feed RSS</a>
+  </div>
 
   <footer>Versão estática publicada no GitHub Pages. Os cards novos entram aqui a cada nova publicação.</footer>
 </div>
@@ -492,15 +533,21 @@
    "janela": "noite",
    "disciplina": "Legislação de Trânsito"
   }
- ]
+ ],
+ "site": "https://p-serafim.github.io/cards/"
 }</script>
 <script>
 (function () {
   var DATA = JSON.parse(document.getElementById('data').textContent);
   var cores = DATA.cores, liberados = DATA.liberados, prog = DATA.programacao;
   var ordemJanela = { 'manhã': 0, 'tarde': 1, 'noite': 2 };
+  var PATENTES = [[0, 'Recruta'], [1, 'Aspirante'], [5, 'Agente'], [10, 'Agente Especial'], [16, 'Inspetor']];
+  var KEY = 'prf-cards-revelados-v1';
+  var revelados = {};
+  try { revelados = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { revelados = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(revelados)); } catch (e) {} }
+  function cardId(c) { return c.data + '|' + c.janela + '|' + c.assunto; }
   function parseData(s) { var p = s.split('/'); return new Date(+p[2], +p[1] - 1, +p[0]); }
-  function fmtData(s) { var p = s.split('/'); return p[0] + '/' + p[1] + '/' + p[2]; }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   var disciplinas = [];
@@ -516,24 +563,26 @@
     '<span class="stat"><strong>' + disciplinas.length + '</strong>&nbsp;disciplinas</span>' +
     '<span class="stat"><strong>' + prog.length + '</strong>&nbsp;janelas programadas</span>';
 
-  function grupoHTML(nome, itens, liberado) {
-    var cor = cores[nome] || '#888';
-    var out = '<div class="group" data-disc="' + esc(nome) + '"><h3><span class="dot" style="background:' + cor + '"></span>' +
-      esc(nome) + ' <span class="count">· ' + itens.length + (liberado ? ' card' + (itens.length > 1 ? 's' : '') : ' janela' + (itens.length > 1 ? 's' : '')) + '</span></h3>';
-    itens.forEach(function (it) {
-      out += '<div class="card" data-disc="' + esc(nome) + '">';
-      out += '<div class="meta">' + fmtData(it.data) + ' · ' + esc(it.janela) + (liberado ? '' : '<span class="badge">Não liberado</span>') + '</div>';
-      if (liberado) {
-        out += '<div class="assunto">' + esc(it.assunto) + '</div>';
-        out += '<div class="fato" style="border-left-color:' + cor + '">' + esc(it.fato) +
-          '<span class="fonte">Fonte: ' + esc(it.fonte) + '</span></div>';
-        out += '<button class="reveal" type="button" style="border-color:' + cor + ';color:' + cor + '">Revelar fato</button>';
-      } else {
-        out += '<div class="assunto">' + esc(nome) + ' — 3 cards</div>';
-      }
-      out += '</div>';
-    });
-    return out + '</div>';
+  function patenteDe(n) {
+    var atual = PATENTES[0], prox = null;
+    for (var i = 0; i < PATENTES.length; i++) {
+      if (n >= PATENTES[i][0]) atual = PATENTES[i];
+      else { prox = PATENTES[i]; break; }
+    }
+    return { atual: atual, prox: prox };
+  }
+  function atualizarRank() {
+    var n = Object.keys(revelados).length;
+    var p = patenteDe(n);
+    document.getElementById('patente').textContent = p.atual[1];
+    document.getElementById('xp').textContent = (n * 10) + ' XP · ' + n + '/' + liberados.length + ' revelados';
+    var base = p.atual[0], teto = p.prox ? p.prox[0] : liberados.length;
+    var pct = teto > base ? Math.round(((n - base) / (teto - base)) * 100) : 100;
+    document.getElementById('barfill').style.width = pct + '%';
+    document.getElementById('next').textContent = p.prox
+      ? ('Faltam ' + (p.prox[0] - n) + ' card' + (p.prox[0] - n > 1 ? 's' : '') + ' para virar ' + p.prox[1] + '.')
+      : 'Patente máxima alcançada. Continue revisando!';
+    document.getElementById('win').classList.toggle('show', n >= liberados.length && liberados.length > 0);
   }
 
   function ordenar(a, b) {
@@ -541,44 +590,87 @@
     return d !== 0 ? d : (ordemJanela[a.janela] - ordemJanela[b.janela]);
   }
 
+  var embaralhado = false;
   function render() {
     var f = filtro.value;
-    function porDisciplina(lista) {
+    function gruposDe(lista) {
+      var arr = lista.slice().sort(ordenar);
+      if (embaralhado) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } }
       var grupos = {}, ordem = [];
-      lista.slice().sort(ordenar).forEach(function (it) {
+      arr.forEach(function (it) {
         if (f && it.disciplina !== f) return;
         if (!grupos[it.disciplina]) { grupos[it.disciplina] = []; ordem.push(it.disciplina); }
         grupos[it.disciplina].push(it);
       });
       return ordem.map(function (d) { return { nome: d, itens: grupos[d] }; });
     }
-    var lib = porDisciplina(liberados);
-    var prox = porDisciplina(prog);
-    document.getElementById('liberados').innerHTML = lib.length
-      ? lib.map(function (g) { return grupoHTML(g.nome, g.itens, true); }).join('')
-      : '<p class="empty">Nenhum card liberado para essa disciplina.</p>';
-    document.getElementById('proximos').innerHTML = prox.length
-      ? prox.map(function (g) { return grupoHTML(g.nome, g.itens, false); }).join('')
-      : '<p class="empty">Nenhum card programado no momento.</p>';
+    var lib = gruposDe(liberados);
+    var prox = gruposDe(prog);
+    var htmlLib = lib.map(function (g) {
+      var cor = cores[g.nome] || '#888';
+      var out = '<div class="group"><h3><span class="dot" style="background:' + cor + '"></span>' + esc(g.nome) +
+        ' <span class="count">· ' + g.itens.length + ' card' + (g.itens.length > 1 ? 's' : '') + '</span></h3><div class="cards">';
+      g.itens.forEach(function (it) {
+        var id = cardId(it), aberto = !!revelados[id];
+        out += '<div class="flip' + (aberto ? ' open' : '') + '" data-id="' + esc(id) + '" tabindex="0" role="button" aria-label="Virar card: ' + esc(it.assunto) + '">' +
+          '<div class="flip-inner">' +
+          '<div class="face front"><div class="stripe" style="background:' + cor + '"></div>' +
+          '<div class="meta">' + esc(it.data) + ' · ' + esc(it.janela) + '</div>' +
+          '<div class="assunto">' + esc(it.assunto) + '</div>' +
+          '<div class="tap">Toque para virar</div></div>' +
+          '<div class="face back"><div class="stripe" style="background:' + cor + '"></div>' +
+          '<div class="fato">' + esc(it.fato) + '<div class="fonte">Fonte: ' + esc(it.fonte) + '</div></div>' +
+          '<div class="tap">Toque para voltar</div></div>' +
+          '</div></div>';
+      });
+      return out + '</div></div>';
+    }).join('');
+    document.getElementById('liberados').innerHTML = htmlLib || '<p class="empty">Nenhum card liberado para essa disciplina.</p>';
+    var htmlProx = prox.map(function (g) {
+      var cor = cores[g.nome] || '#888';
+      var out = '<div class="group"><h3><span class="dot" style="background:' + cor + '"></span>' + esc(g.nome) +
+        ' <span class="count">· ' + g.itens.length + ' janela' + (g.itens.length > 1 ? 's' : '') + '</span></h3><div class="cards">';
+      g.itens.forEach(function (it) {
+        out += '<div class="locked"><div class="meta">' + esc(it.data) + ' · ' + esc(it.janela) + '</div>' +
+          '<div class="assunto">' + esc(g.nome) + ' — 3 cards</div>' +
+          '<div class="lock">Não liberado</div></div>';
+      });
+      return out + '</div></div>';
+    }).join('');
+    document.getElementById('proximos').innerHTML = htmlProx || '<p class="empty">Nenhum card programado no momento.</p>';
+    atualizarRank();
   }
 
   document.getElementById('liberados').addEventListener('click', function (e) {
-    var b = e.target.closest('.reveal');
-    if (!b) return;
-    var card = b.closest('.card');
-    card.classList.toggle('open');
-    b.textContent = card.classList.contains('open') ? 'Ocultar fato' : 'Revelar fato';
+    var flip = e.target.closest('.flip');
+    if (!flip) return;
+    flip.classList.toggle('open');
+    var id = flip.getAttribute('data-id');
+    if (flip.classList.contains('open')) revelados[id] = true; else delete revelados[id];
+    save(); atualizarRank();
+  });
+  document.getElementById('liberados').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var flip = e.target.closest('.flip');
+    if (!flip) return;
+    e.preventDefault(); flip.click();
   });
   document.getElementById('revealAll').addEventListener('click', function () {
-    var abertos = document.querySelectorAll('#liberados .card.open').length;
-    var todos = document.querySelectorAll('#liberados .card');
-    var abrir = abertos < todos.length;
-    todos.forEach(function (card) {
-      card.classList.toggle('open', abrir);
-      var b = card.querySelector('.reveal');
-      if (b) b.textContent = abrir ? 'Ocultar fato' : 'Revelar fato';
+    var flips = document.querySelectorAll('#liberados .flip');
+    var abertos = document.querySelectorAll('#liberados .flip.open').length;
+    var abrir = abertos < flips.length;
+    flips.forEach(function (flip) {
+      flip.classList.toggle('open', abrir);
+      var id = flip.getAttribute('data-id');
+      if (abrir) revelados[id] = true; else delete revelados[id];
     });
+    save(); atualizarRank();
     this.textContent = abrir ? 'Ocultar todos' : 'Revelar todos';
+  });
+  document.getElementById('shuffle').addEventListener('click', function () {
+    embaralhado = !embaralhado;
+    this.textContent = embaralhado ? 'Ordem cronológica' : 'Embaralhar';
+    render();
   });
   filtro.addEventListener('change', render);
   render();
