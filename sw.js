@@ -1,5 +1,5 @@
-/* Service worker do App Cards PRF — cache offline (v3). */
-const CACHE = 'prf-cards-v3';
+/* Service worker do App Cards PRF — cache offline (v4). */
+const CACHE = 'prf-cards-v4';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icons/icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
