@@ -17,11 +17,11 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #171226; color: #F3F0FF; line-height: 1.55; }
   .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 64px; }
-  /* ---------- Painel inicial ---------- */
-  .hero { margin: 0 -16px; padding: 26px 20px 22px; background: linear-gradient(160deg, #2E2350 0%, #1B1436 60%, #171226 100%); color: #fff; border-radius: 0 0 28px 28px; border-bottom: 4px solid; border-image: linear-gradient(90deg, #7C3AED, #D946EF, #F97316) 1; }
-  .hero .kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
-  .hero h1 { font-size: 30px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.02em; }
-  .hero .sub { margin: 0; opacity: .92; font-size: 15px; }
+  /* ---------- Topo ---------- */
+  .topo { padding: 26px 0 4px; }
+  .topo .kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .9; color: #D946EF; }
+  .topo h1 { font-size: 30px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .topo .sub { margin: 0; color: #A79FC4; font-size: 15px; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
   .hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 12px 14px; backdrop-filter: blur(2px); }
   .hero-card .label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
@@ -30,11 +30,23 @@
   .hero-card.wide { grid-column: 1 / -1; }
   .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.18); margin-top: 10px; overflow: hidden; }
   .bar > div { height: 100%; border-radius: 999px; background: #FDE68A; transition: width .5s ease; }
-  .cta { display: block; width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 999px; background: #fff; color: #7C3AED; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .chip { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 700; color: #F3F0FF; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.16); border-radius: 999px; padding: 8px 13px; cursor: pointer; min-height: 40px; }
-  .chip .dot { width: 10px; height: 10px; }
-  .chip.ativo { background: #7C3AED; border-color: #7C3AED; }
+  .cta { display: block; width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 999px; background: #fff; color: #7C3AED; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+  /* ---------- Lista de disciplinas ---------- */
+  .lista-disc { margin: 4px 0 8px; }
+  .disc-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; background: #241B3D; border: 1.5px solid #3B2F63; color: #F3F0FF; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+  .disc-row.ativo { border-color: #7C3AED; background: #2E2350; }
+  .disc-row .nome { flex: 1; font-weight: 800; font-size: 16px; }
+  .disc-row .qtd { color: #A79FC4; font-size: 13px; white-space: nowrap; }
+  .disc-row .seta { color: #A79FC4; font-weight: 800; font-size: 18px; }
+  /* ---------- Botão flutuante de estatísticas ---------- */
+  .fab { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #7C3AED; border: 1.5px solid #8B5CF6; color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .fab:active { transform: scale(.95); }
+  /* ---------- Modal de estatísticas ---------- */
+  .stats-modal { position: fixed; inset: 0; z-index: 45; background: rgba(10,6,24,.9); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .stats-modal[hidden] { display: none; }
+  .stats-card { background: #241B3D; border: 1.5px solid #3B2F63; border-radius: 20px; padding: 20px; max-width: 640px; width: 100%; max-height: 86vh; overflow-y: auto; }
+  .stats-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .stats-head h3 { font-size: 19px; margin: 0; }
   /* ---------- Ferramentas ---------- */
   .tools { display: flex; gap: 8px; margin: 20px 0 8px; flex-wrap: wrap; }
   select, .btn { font: inherit; font-size: 15px; min-height: 48px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid #3B2F63; background: #241B3D; color: #F3F0FF; cursor: pointer; }
@@ -89,7 +101,8 @@
   .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 640px; width: 100%; margin: 0 auto; }
   .deck-head h3 { font-size: 17px; margin: 0; }
   .deck-fechar { background: #241B3D; border: 1.5px solid #3B2F63; color: #F3F0FF; border-radius: 999px; width: 44px; height: 44px; font: inherit; font-size: 18px; cursor: pointer; flex: none; }
-  .deck-area { flex: 1; overflow-y: auto; max-width: 640px; width: 100%; margin: 16px auto; }
+  .deck-area { flex: 1; overflow-y: auto; max-width: 640px; width: 100%; margin: 16px auto; display: flex; align-items: center; justify-content: center; }
+  .deck-card { width: 100%; }
   .deck-foot { max-width: 640px; width: 100%; margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
   .deck-foot .btn { flex: 1; }
   .deck-foot .btn:disabled { opacity: .4; cursor: default; }
@@ -99,40 +112,18 @@
 </style>
 </head>
 <body>
-<div class="hero">
-  <div class="wrap" style="padding-bottom:0">
+<div class="wrap">
+  <div class="topo">
     <span class="kicker">Missão PRF 2027</span>
     <h1>Cards de Memorização</h1>
     <p class="sub">Vire os cards, domine os fatos e suba de patente.</p>
-    <div class="hero-grid">
-      <div class="hero-card wide">
-        <div class="label">Sua patente</div>
-        <div class="big"><span id="patente">Recruta</span> · <span id="xp">0 XP</span></div>
-        <div class="bar"><div id="barfill"></div></div>
-        <div class="small" id="next" style="margin-top:6px">Revele 1 card para virar Aspirante.</div>
-      </div>
-      <div class="hero-card">
-        <div class="label">Hoje</div>
-        <div class="big" id="hojeCount">0/9</div>
-        <div class="small" id="hojeData">—</div>
-      </div>
-      <div class="hero-card">
-        <div class="label">Sequência</div>
-        <div class="big" id="streak">0 dias</div>
-        <div class="small">dias seguidos estudando</div>
-      </div>
-      <div class="hero-card wide">
-        <div class="label">Próxima janela</div>
-        <div class="big" id="nextWindow">—</div>
-        <div class="small" id="nextWindowDisc">—</div>
-      </div>
-    </div>
-    <div class="chips" id="chips"></div>
-    <button class="cta" id="continuar" type="button">Continuar estudando</button>
   </div>
-</div>
+  <button class="cta" id="continuar" type="button">Continuar estudando</button>
 
-<div class="wrap">
+  <h2 class="section">Disciplinas</h2>
+  <p class="section-note">Toque numa disciplina para ir direto para a trilha dela.</p>
+  <div class="lista-disc" id="listaDisc"></div>
+
   <div class="win" id="win">Missão cumprida! Você revelou todos os cards liberados. Próxima patente: Inspetor da PRF.</div>
 
   <div class="tools">
@@ -142,7 +133,7 @@
   </div>
 
   <h2 class="section">Trilha da missão</h2>
-  <p class="section-note">Cada estação é uma janela de 3 cards. Toque numa estação liberada para abrir o baralho daquele dia — inclusive as que já passaram, para revisar. As próximas ficam com cadeado até a liberação.</p>
+  <p class="section-note">Todas as estações estão liberadas. Toque numa estação para abrir o baralho — inclusive as que já passaram, para revisar.</p>
   <div class="trilha" id="trilha"></div>
 
   <div class="deck" id="deck" hidden>
@@ -159,6 +150,41 @@
   </div>
 
   <footer>App web publicado no GitHub Pages — dá para instalar na tela inicial e usar offline. Os cards novos entram aqui a cada nova publicação.</footer>
+</div>
+
+<button class="fab" id="fabStats" type="button" aria-label="Ver estatísticas">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+</button>
+<div class="stats-modal" id="statsModal" hidden>
+  <div class="stats-card">
+    <div class="stats-head">
+      <h3>Estatísticas</h3>
+      <button class="deck-fechar" id="statsFechar" type="button" aria-label="Fechar estatísticas">✕</button>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-card wide">
+        <div class="label">Sua patente</div>
+        <div class="big"><span id="patente">Recruta</span> · <span id="xp">0 XP</span></div>
+        <div class="bar"><div id="barfill"></div></div>
+        <div class="small" id="next" style="margin-top:6px">Revele 1 card para virar Aspirante.</div>
+      </div>
+      <div class="hero-card">
+        <div class="label">Hoje</div>
+        <div class="big" id="hojeCount">0/9</div>
+        <div class="small">cards de hoje revelados</div>
+      </div>
+      <div class="hero-card">
+        <div class="label">Sequência</div>
+        <div class="big" id="streak">0 dias</div>
+        <div class="small">dias seguidos estudando</div>
+      </div>
+      <div class="hero-card wide">
+        <div class="label">Próxima janela</div>
+        <div class="big" id="nextWindow">—</div>
+        <div class="small" id="nextWindowDisc">—</div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script type="application/json" id="data">{
@@ -1948,21 +1974,22 @@
     return '<option value="' + esc(d) + '">' + esc(d) + '</option>';
   }).join('');
 
-  var chipsBox = document.getElementById('chips');
-  function renderChips() {
-    var todos = [''].concat(disciplinas);
-    chipsBox.innerHTML = todos.map(function (d) {
-      var cor = d ? (cores[d] || '#7C3AED') : '#F97316';
-      var rotulo = d || 'Todas';
-      var ativo = filtro.value === d ? ' ativo' : '';
-      return '<button class="chip' + ativo + '" type="button" data-d="' + esc(d) + '"><span class="dot" style="background:' + cor + '"></span>' + esc(rotulo) + '</button>';
+  var listaDisc = document.getElementById('listaDisc');
+  function contarDisc(d) { return liberados.filter(function (c) { return c.disciplina === d; }).length; }
+  function renderListaDisc() {
+    var todos = [{ nome: '', rotulo: 'Todas as disciplinas' }].concat(disciplinas.map(function (d) { return { nome: d, rotulo: d }; }));
+    listaDisc.innerHTML = todos.map(function (t) {
+      var cor = t.nome ? (cores[t.nome] || '#7C3AED') : '#F97316';
+      var qtd = (t.nome ? contarDisc(t.nome) : liberados.length) + ' cards';
+      var ativo = filtro.value === t.nome ? ' ativo' : '';
+      return '<button class="disc-row' + ativo + '" type="button" data-d="' + esc(t.nome) + '"><span class="dot" style="background:' + cor + '"></span><span class="nome">' + esc(t.rotulo) + '</span><span class="qtd">' + qtd + '</span><span class="seta">›</span></button>';
     }).join('');
   }
-  chipsBox.addEventListener('click', function (e) {
-    var chip = e.target.closest('.chip');
-    if (!chip) return;
-    filtro.value = chip.getAttribute('data-d');
-    renderTrilha(); renderChips();
+  listaDisc.addEventListener('click', function (e) {
+    var row = e.target.closest('.disc-row');
+    if (!row) return;
+    filtro.value = row.getAttribute('data-d');
+    renderTrilha(); renderListaDisc();
     var alvo = document.querySelector('#trilha .no');
     if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -1989,9 +2016,6 @@
     var deHoje = liberados.filter(function (c) { return c.data === hoje; });
     var revHoje = deHoje.filter(function (c) { return revelados[cardId(c)]; }).length;
     document.getElementById('hojeCount').textContent = revHoje + '/' + deHoje.length;
-    var dt = new Date();
-    var meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    document.getElementById('hojeData').textContent = dt.getDate() + ' de ' + meses[dt.getMonth()] + ' de ' + dt.getFullYear();
     // Sequência
     var dias = Object.keys(diasEstudo).sort();
     var seq = 0;
@@ -2062,9 +2086,9 @@
       var rev = w.cards.filter(function (c) { return revelados[cardId(c)]; }).length;
       var total = w.cards.length;
       var status = !w.liberada ? 'Não liberada' : (total > 0 && rev >= total ? 'Concluída · Toque para revisar o baralho' : rev + '/' + total + ' revelados · Toque para abrir o baralho');
-      html += '<div class="no' + (isHoje ? ' hoje' : '') + (!w.liberada ? ' travado' : '') + '" data-k="' + esc(w.data + '|' + w.janela) + '" tabindex="0" role="button" aria-label="' + esc(w.disciplina + ' ' + w.data + ' ' + w.janela) + '">' +
+      html += '<div class="no' + (isHoje ? ' hoje' : '') + (!w.liberada ? ' travado' : '') + '" data-k="' + esc(w.data + '|' + w.janela) + '" tabindex="0" role="button" aria-label="' + esc(w.disciplina + ' ' + w.janela) + '">' +
         '<span class="ponto" style="background:' + (w.liberada ? cor : '#4B4364') + '"></span>' +
-        '<div class="no-meta">' + esc(w.data) + ' · ' + esc(w.janela) + (isHoje ? ' · <span class="hoje-tag">Hoje</span>' : '') + '</div>' +
+        '<div class="no-meta">' + esc(w.janela) + (isHoje ? ' · <span class="hoje-tag">Hoje</span>' : '') + '</div>' +
         '<div class="no-disc">' + esc(w.disciplina) + '</div>' +
         '<div class="no-status">' + (w.liberada ? status : 'Libera às ' + horaJanela(w.janela) + ' · fato escondido até lá') + '</div></div>';
     });
@@ -2183,10 +2207,24 @@
     var hoje = document.querySelector('#trilha .no.hoje');
     if (hoje) hoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-  filtro.addEventListener('change', function () { renderTrilha(); renderChips(); });
+  filtro.addEventListener('change', function () { renderTrilha(); renderListaDisc(); });
   var resizeT;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(syncHeights, 150); });
-  renderTrilha(); renderChips();
+  renderTrilha(); renderListaDisc();
+  document.getElementById('fabStats').addEventListener('click', function () {
+    atualizarHero();
+    document.getElementById('statsModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  });
+  function fecharStats() {
+    document.getElementById('statsModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.getElementById('statsFechar').addEventListener('click', fecharStats);
+  document.getElementById('statsModal').addEventListener('click', function (e) { if (e.target === this) fecharStats(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !document.getElementById('statsModal').hidden) fecharStats();
+  });
   var hojeNo = document.querySelector('#trilha .no.hoje');
   if (hojeNo) hojeNo.scrollIntoView({ block: 'center' });
   if ('serviceWorker' in navigator) {
