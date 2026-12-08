@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cards de Memorização PRF</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fafafa; color: #1a1a1a; line-height: 1.5; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e8e8e8; } }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
+  header { margin-bottom: 8px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: #666; margin: 0 0 18px; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .sub { color: #aaa; } }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .stat { border: 1px solid #ddd; border-radius: 999px; padding: 4px 12px; font-size: 13px; background: #fff; }
+  @media (prefers-color-scheme: dark) { .stat { border-color: #333; background: #1e1e1e; } }
+  .filters { display: flex; gap: 8px; margin-bottom: 26px; flex-wrap: wrap; }
+  select, button.reveal-all { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; background: #fff; color: inherit; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { select, button.reveal-all { border-color: #444; background: #1e1e1e; } }
+  h2.section { font-size: 19px; margin: 30px 0 4px; padding-bottom: 8px; border-bottom: 2px solid #1a1a1a; }
+  @media (prefers-color-scheme: dark) { h2.section { border-color: #e8e8e8; } }
+  .section-note { color: #666; font-size: 14px; margin: 6px 0 14px; }
+  @media (prefers-color-scheme: dark) { .section-note { color: #aaa; } }
+  .group { margin-bottom: 22px; }
+  .group h3 { font-size: 16px; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+  .group .count { color: #888; font-weight: 400; font-size: 13px; }
+  .card { border-top: 1px solid #e3e3e3; padding: 12px 2px; }
+  @media (prefers-color-scheme: dark) { .card { border-color: #2c2c2c; } }
+  .card .meta { font-size: 13px; color: #777; margin-bottom: 2px; }
+  @media (prefers-color-scheme: dark) { .card .meta { color: #999; } }
+  .card .assunto { font-weight: 600; font-size: 15px; }
+  .card .fato { display: none; margin-top: 10px; padding: 12px 14px; border-left: 3px solid #999; background: #f2f2f2; border-radius: 0 8px 8px 0; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .card .fato { background: #1e1e1e; } }
+  .card.open .fato { display: block; }
+  .card .fonte { display: block; margin-top: 8px; font-size: 13px; color: #666; }
+  @media (prefers-color-scheme: dark) { .card .fonte { color: #aaa; } }
+  .reveal { margin-top: 8px; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1.5px solid #999; background: transparent; color: #555; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .reveal { color: #ccc; } }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid #bbb; color: #777; margin-left: 6px; vertical-align: middle; }
+  @media (prefers-color-scheme: dark) { .badge { border-color: #555; color: #aaa; } }
+  .empty { color: #777; font-size: 14px; padding: 10px 2px; }
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid #e3e3e3; color: #888; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { footer { border-color: #2c2c2c; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cards de Memorização PRF</h1>
+    <p class="sub">Fatos de alto rendimento para a prova objetiva — toque para revelar.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="filters">
+    <select id="filtro" aria-label="Filtrar por disciplina"></select>
+    <button class="reveal-all" id="revealAll" type="button">Revelar todos</button>
+  </div>
+
+  <h2 class="section">Cards liberados</h2>
+  <p class="section-note">Os cards já enviados, organizados por disciplina em ordem cronológica.</p>
+  <div id="liberados"></div>
+
+  <h2 class="section">Próximos cards</h2>
+  <p class="section-note">Programação das janelas futuras — só disciplina e data. O fato fica escondido até a liberação. Ritmo: manhã ~08h, tarde ~12h15, noite ~21h, 3 cards por janela.</p>
+  <div id="proximos"></div>
+
+  <footer>Versão estática publicada no GitHub Pages. Os cards novos entram aqui a cada nova publicação.</footer>
+</div>
+
+<script type="application/json" id="data">{
+ "cores": {
+  "Legislação de Trânsito": "#EF6C00",
+  "Direito Processual Penal": "#00695C",
+  "Direito Penal": "#C62828",
+  "Direito Constitucional": "#1565C0",
+  "Direito Administrativo": "#2E7D32",
+  "Ética e Cidadania": "#6A1B9A",
+  "Geopolítica": "#5D4037",
+  "Direitos Humanos": "#00838F",
+  "Língua Portuguesa": "#AD1457",
+  "Informática": "#455A64",
+  "Legislação Especial": "#F9A825",
+  "Combate ao Racismo Estrutural e Institucional": "#827717"
+ },
+ "liberados": [
+  {
+   "data": "06/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "CTB, art. 261, I: suspensão do direito de dirigir ao atingir, em 12 meses, 20 pontos (2+ infrações gravíssimas), 30 pontos (1 gravíssima) ou 40 pontos (nenhuma gravíssima)",
+   "fonte": "Vade Mecum, Parte II (CTB)",
+   "assunto": "CTB, art. 261, I — suspensão do direito de dirigir (20/30/40 pontos)"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Processual Penal",
+   "fato": "CPP, art. 38: o ofendido decai do direito de queixa ou de representação se não o exercer em 6 meses, contados do dia em que vier a saber quem é o autor do crime (ou, no art. 29, do dia em que se esgotar o prazo para a denúncia)",
+   "fonte": "Vade Mecum, Parte I (CPP)",
+   "assunto": "CPP, art. 38 — decadência do direito de queixa ou de representação (6 meses)"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Processual Penal",
+   "fato": "CPP, art. 157, caput e § 1º: provas ilícitas são inadmissíveis e devem ser desentranhadas do processo; as derivadas das ilícitas também são inadmissíveis, salvo quando não houver nexo de causalidade ou quando puderem ser obtidas por fonte independente",
+   "fonte": "Vade Mecum, Parte I (CPP)",
+   "assunto": "CPP, art. 157 — provas ilícitas e derivadas"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Processual Penal",
+   "fato": "CPP, art. 25: a representação será irretratável, depois de oferecida a denúncia",
+   "fonte": "Vade Mecum, Parte I (CPP)",
+   "assunto": "CPP, art. 25 — representação irretratável após a denúncia"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Penal",
+   "fato": "CP, art. 1º: princípio da legalidade (reserva legal): \"Não há crime sem lei anterior que o defina. Não há pena sem prévia cominação legal.\" (CF, art. 5º, XXXIX)",
+   "fonte": "Vade Mecum, Parte I (CP)",
+   "assunto": "CP, art. 1º — princípio da legalidade"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Penal",
+   "fato": "CP, art. 2º, caput e parágrafo único: abolitio criminis (cessam execução e efeitos penais da sentença) e retroatividade da lei posterior mais benigna, ainda que decididos por sentença transitada em julgado",
+   "fonte": "Vade Mecum, Parte I (CP)",
+   "assunto": "CP, art. 2º — abolitio criminis e lei posterior mais benigna"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Penal",
+   "fato": "CP, art. 4º (tempo do crime: teoria da atividade) x art. 6º (lugar do crime: teoria da ubiquidade); mnemônico LU-TA",
+   "fonte": "Vade Mecum, Parte I (CP)",
+   "assunto": "CP, arts. 4º e 6º — tempo e lugar do crime (LU-TA)"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "CF, art. 1º, I a V: fundamentos da República (soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa, pluralismo político); mnemônico SO-CI-DI-VA-PLU",
+   "fonte": "texto oficial da CF/1988 (Planalto)",
+   "assunto": "CF, art. 1º — fundamentos da República (SO-CI-DI-VA-PLU)"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "CF, art. 3º, I a IV: objetivos fundamentais da República (sociedade livre, justa e solidária; desenvolvimento nacional; erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais; promover o bem de todos, sem preconceitos)",
+   "fonte": "texto oficial da CF/1988 (Planalto)",
+   "assunto": "CF, art. 3º — objetivos fundamentais da República"
+  },
+  {
+   "data": "07/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "CF, art. 5º, XXXV: inafastabilidade da jurisdição (\"a lei não excluirá da apreciação do Poder Judiciário lesão ou ameaça a direito\")",
+   "fonte": "texto oficial da CF/1988 (Planalto) e Vade Mecum, Parte I (CF)",
+   "assunto": "CF, art. 5º, XXXV — inafastabilidade da jurisdição"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "requisitos (elementos) do ato administrativo: competência, finalidade, forma, motivo e objeto (mnemônico COFFM); desvio de finalidade é vício de finalidade; teoria dos motivos determinantes",
+   "fonte": "roteiro do Dia 5 (noite), conferido no verticalizado, item 2, e na Lei nº 9.784/1999",
+   "assunto": "Ato administrativo — requisitos COFFM e desvio de finalidade"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "atributos do ato administrativo: presunção de legitimidade e veracidade (relativa, juris tantum; ônus de provar o vício é de quem alega), imperatividade, autoexecutoriedade e tipicidade; nem todo ato é autoexecutório (cobrança de multa exige execução judicial)",
+   "fonte": "roteiro do Dia 5 (noite), conferido no verticalizado, item 2",
+   "assunto": "Ato administrativo — atributos e autoexecutoriedade"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "anulação x revogação: anulação por ilegalidade, efeitos ex tunc, pela Administração ou pelo Judiciário (Súmula 473 do STF; Lei nº 9.784/1999, art. 54 — prazo de 5 anos para anular atos favoráveis); revogação por conveniência e oportunidade, efeitos ex nunc, só pela Administração, sem atingir direitos adquiridos",
+   "fonte": "roteiro do Dia 5 (noite), conferido no verticalizado, item 2, na Súmula 473 do STF e na Lei nº 9.784/1999, art. 54",
+   "assunto": "Anulação x revogação — efeitos e prazo de 5 anos"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Lei nº 12.527/2011 (LAI), art. 11, §§ 1º e 2º: prazo de até 20 dias para responder ao pedido de acesso à informação, prorrogável por mais 10 dias, mediante justificativa expressa encaminhada ao requerente antes do término do prazo inicial",
+   "fonte": "Vade Mecum, Parte I (Lei nº 12.527/2011)",
+   "assunto": "LAI, art. 11 — prazo de resposta ao pedido de acesso (20 + 10 dias)"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Decreto nº 6.029/2007 (Sistema de Gestão da Ética), art. 5º: cada Comissão de Ética é integrada por 3 membros titulares e 3 suplentes, escolhidos entre servidores do quadro permanente, para mandatos não coincidentes de 3 anos",
+   "fonte": "Vade Mecum, Parte I (Decreto nº 6.029/2007)",
+   "assunto": "Decreto 6.029/2007, art. 5º — Comissão de Ética (3 + 3, mandatos de 3 anos)"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Decreto nº 1.171/1994 (Código de Ética Profissional do Servidor Público), Anexo, XV, \"a\": é vedado ao servidor público o uso do cargo ou função, facilidades, amizades, tempo, posição e influências, para obter qualquer favorecimento, para si ou para outrem",
+   "fonte": "Vade Mecum, Parte I (Decreto nº 1.171/1994)",
+   "assunto": "Decreto 1.171/1994, XV, “a” — vedação ao uso do cargo para favorecimento"
+  }
+ ],
+ "programacao": [
+  {
+   "data": "08/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito"
+  }
+ ]
+}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var cores = DATA.cores, liberados = DATA.liberados, prog = DATA.programacao;
+  var ordemJanela = { 'manhã': 0, 'tarde': 1, 'noite': 2 };
+  function parseData(s) { var p = s.split('/'); return new Date(+p[2], +p[1] - 1, +p[0]); }
+  function fmtData(s) { var p = s.split('/'); return p[0] + '/' + p[1] + '/' + p[2]; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var disciplinas = [];
+  liberados.concat(prog).forEach(function (c) { if (disciplinas.indexOf(c.disciplina) < 0) disciplinas.push(c.disciplina); });
+
+  var filtro = document.getElementById('filtro');
+  filtro.innerHTML = '<option value="">Todas as disciplinas</option>' + disciplinas.map(function (d) {
+    return '<option value="' + esc(d) + '">' + esc(d) + '</option>';
+  }).join('');
+
+  document.getElementById('stats').innerHTML =
+    '<span class="stat"><strong>' + liberados.length + '</strong>&nbsp;cards liberados</span>' +
+    '<span class="stat"><strong>' + disciplinas.length + '</strong>&nbsp;disciplinas</span>' +
+    '<span class="stat"><strong>' + prog.length + '</strong>&nbsp;janelas programadas</span>';
+
+  function grupoHTML(nome, itens, liberado) {
+    var cor = cores[nome] || '#888';
+    var out = '<div class="group" data-disc="' + esc(nome) + '"><h3><span class="dot" style="background:' + cor + '"></span>' +
+      esc(nome) + ' <span class="count">· ' + itens.length + (liberado ? ' card' + (itens.length > 1 ? 's' : '') : ' janela' + (itens.length > 1 ? 's' : '')) + '</span></h3>';
+    itens.forEach(function (it) {
+      out += '<div class="card" data-disc="' + esc(nome) + '">';
+      out += '<div class="meta">' + fmtData(it.data) + ' · ' + esc(it.janela) + (liberado ? '' : '<span class="badge">Não liberado</span>') + '</div>';
+      if (liberado) {
+        out += '<div class="assunto">' + esc(it.assunto) + '</div>';
+        out += '<div class="fato" style="border-left-color:' + cor + '">' + esc(it.fato) +
+          '<span class="fonte">Fonte: ' + esc(it.fonte) + '</span></div>';
+        out += '<button class="reveal" type="button" style="border-color:' + cor + ';color:' + cor + '">Revelar fato</button>';
+      } else {
+        out += '<div class="assunto">' + esc(nome) + ' — 3 cards</div>';
+      }
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+
+  function ordenar(a, b) {
+    var d = parseData(a.data) - parseData(b.data);
+    return d !== 0 ? d : (ordemJanela[a.janela] - ordemJanela[b.janela]);
+  }
+
+  function render() {
+    var f = filtro.value;
+    function porDisciplina(lista) {
+      var grupos = {}, ordem = [];
+      lista.slice().sort(ordenar).forEach(function (it) {
+        if (f && it.disciplina !== f) return;
+        if (!grupos[it.disciplina]) { grupos[it.disciplina] = []; ordem.push(it.disciplina); }
+        grupos[it.disciplina].push(it);
+      });
+      return ordem.map(function (d) { return { nome: d, itens: grupos[d] }; });
+    }
+    var lib = porDisciplina(liberados);
+    var prox = porDisciplina(prog);
+    document.getElementById('liberados').innerHTML = lib.length
+      ? lib.map(function (g) { return grupoHTML(g.nome, g.itens, true); }).join('')
+      : '<p class="empty">Nenhum card liberado para essa disciplina.</p>';
+    document.getElementById('proximos').innerHTML = prox.length
+      ? prox.map(function (g) { return grupoHTML(g.nome, g.itens, false); }).join('')
+      : '<p class="empty">Nenhum card programado no momento.</p>';
+  }
+
+  document.getElementById('liberados').addEventListener('click', function (e) {
+    var b = e.target.closest('.reveal');
+    if (!b) return;
+    var card = b.closest('.card');
+    card.classList.toggle('open');
+    b.textContent = card.classList.contains('open') ? 'Ocultar fato' : 'Revelar fato';
+  });
+  document.getElementById('revealAll').addEventListener('click', function () {
+    var abertos = document.querySelectorAll('#liberados .card.open').length;
+    var todos = document.querySelectorAll('#liberados .card');
+    var abrir = abertos < todos.length;
+    todos.forEach(function (card) {
+      card.classList.toggle('open', abrir);
+      var b = card.querySelector('.reveal');
+      if (b) b.textContent = abrir ? 'Ocultar fato' : 'Revelar fato';
+    });
+    this.textContent = abrir ? 'Ocultar todos' : 'Revelar todos';
+  });
+  filtro.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
