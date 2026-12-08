@@ -1,0 +1,15 @@
+{
+  "name": "Cards de Memorização PRF",
+  "short_name": "Cards PRF",
+  "description": "Fatos de alto rendimento para a prova objetiva da PRF 2027.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7C3AED",
+  "theme_color": "#7C3AED",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
