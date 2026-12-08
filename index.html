@@ -18,19 +18,23 @@
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #171226; color: #F3F0FF; line-height: 1.55; }
   .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 64px; }
   /* ---------- Painel inicial ---------- */
-  .hero { margin: 0 -16px; padding: 26px 20px 22px; background: linear-gradient(135deg, #7C3AED 0%, #D946EF 55%, #F97316 100%); color: #fff; border-radius: 0 0 28px 28px; }
+  .hero { margin: 0 -16px; padding: 26px 20px 22px; background: linear-gradient(160deg, #2E2350 0%, #1B1436 60%, #171226 100%); color: #fff; border-radius: 0 0 28px 28px; border-bottom: 4px solid; border-image: linear-gradient(90deg, #7C3AED, #D946EF, #F97316) 1; }
   .hero .kicker { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
   .hero h1 { font-size: 30px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.02em; }
   .hero .sub { margin: 0; opacity: .92; font-size: 15px; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-  .hero-card { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 16px; padding: 12px 14px; backdrop-filter: blur(2px); }
+  .hero-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 12px 14px; backdrop-filter: blur(2px); }
   .hero-card .label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
   .hero-card .big { font-size: 24px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
   .hero-card .small { font-size: 13px; opacity: .92; }
   .hero-card.wide { grid-column: 1 / -1; }
-  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.35); margin-top: 10px; overflow: hidden; }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.18); margin-top: 10px; overflow: hidden; }
   .bar > div { height: 100%; border-radius: 999px; background: #FDE68A; transition: width .5s ease; }
   .cta { display: block; width: 100%; margin-top: 14px; padding: 14px; border: 0; border-radius: 999px; background: #fff; color: #7C3AED; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 700; color: #F3F0FF; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.16); border-radius: 999px; padding: 8px 13px; cursor: pointer; min-height: 40px; }
+  .chip .dot { width: 10px; height: 10px; }
+  .chip.ativo { background: #7C3AED; border-color: #7C3AED; }
   /* ---------- Ferramentas ---------- */
   .tools { display: flex; gap: 8px; margin: 20px 0 8px; flex-wrap: wrap; }
   select, .btn { font: inherit; font-size: 15px; min-height: 48px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid #3B2F63; background: #241B3D; color: #F3F0FF; cursor: pointer; }
@@ -123,6 +127,7 @@
         <div class="small" id="nextWindowDisc">—</div>
       </div>
     </div>
+    <div class="chips" id="chips"></div>
     <button class="cta" id="continuar" type="button">Continuar estudando</button>
   </div>
 </div>
@@ -299,6 +304,1326 @@
    "fato": "Decreto nº 1.171/1994 (Código de Ética Profissional do Servidor Público), Anexo, XV, \"a\": é vedado ao servidor público o uso do cargo ou função, facilidades, amizades, tempo, posição e influências, para obter qualquer favorecimento, para si ou para outrem",
    "fonte": "Vade Mecum, Parte I (Decreto nº 1.171/1994)",
    "assunto": "Decreto 1.171/1994, XV, “a” — vedação ao uso do cargo para favorecimento"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O Estado é formado por três elementos: povo, território e governo soberano, e a ausência de qualquer um deles impede a existência do Estado",
+   "fonte": "Roteiro Dia 4, Geopolítica 1 (O Brasil político: nação e território), conferido na CF, arts. 1º e 18",
+   "assunto": "Estado — povo, território e governo soberano (3 elementos)"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O Brasil é o quinto maior país do mundo em extensão territorial, com cerca de 8,5 milhões de quilômetros quadrados, e é banhado a leste pelo oceano Atlântico",
+   "fonte": "Roteiro Dia 4, Geopolítica 1, conferido na CF, art. 1º",
+   "assunto": "Brasil — 5º maior país do mundo, cerca de 8,5 milhões de km²"
+  },
+  {
+   "data": "08/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O Brasil faz fronteira terrestre com dez países sul-americanos, exceto o Chile e o Equador, que não tocam o território brasileiro",
+   "fonte": "Roteiro Dia 4, Geopolítica 1",
+   "assunto": "Fronteiras do Brasil — 10 países, exceto Chile e Equador"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Os tratados internacionais sobre direitos humanos aprovados em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, serão equivalentes às emendas constitucionais",
+   "fonte": "CF, art. 5º, § 3º",
+   "assunto": "CF, art. 5º, § 3º — tratado de direitos humanos equivale a emenda constitucional (2 turnos, 3/5)"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "As normas definidoras dos direitos e garantias fundamentais têm aplicação imediata, produzindo efeitos desde logo, sem depender de lei para regulamentá-las",
+   "fonte": "CF, art. 5º, § 1º",
+   "assunto": "CF, art. 5º, § 1º — aplicação imediata dos direitos fundamentais"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Os tratados internacionais de direitos humanos que não passaram pelo rito do art. 5º, § 3º, têm status supralegal: ficam acima das leis ordinárias e abaixo da Constituição",
+   "fonte": "STF, RE 466.343",
+   "assunto": "STF, RE 466.343 — tratado de direitos humanos sem rito do § 3º é supralegal"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "A crase é obrigatória na indicação de horas determinadas: a reunião será às 14h",
+   "fonte": "Edital Verticalizado, Língua Portuguesa, item 5.7 (Emprego do sinal indicativo de crase)",
+   "assunto": "Crase — obrigatória em horas determinadas (às 14h)"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "O verbo haver, no sentido de existir, é impessoal e fica na terceira pessoa do singular: havia muitas pessoas na sala, e não haviam muitas pessoas",
+   "fonte": "Edital Verticalizado, Língua Portuguesa, item 5.5 (Concordância verbal e nominal)",
+   "assunto": "Verbo haver com sentido de existir — impessoal (havia, não haviam)"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "O pronome relativo cujo indica posse e nunca é precedido de artigo: o livro cujas páginas estavam rasgadas foi devolvido",
+   "fonte": "Edital Verticalizado, Língua Portuguesa, item 5 (Domínio da estrutura morfossintática do período)",
+   "assunto": "Pronome cujo — indica posse e dispensa artigo"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "A intranet é uma rede privada e interna de uma organização, que usa as mesmas tecnologias e protocolos da internet, com acesso restrito a pessoas autorizadas, protegida por senha e firewall",
+   "fonte": "Roteiro Dia 3, Informática 1 (Conceito de internet e intranet)",
+   "assunto": "Intranet — rede privada e interna, mesmos protocolos da internet"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "A World Wide Web não é a própria internet: ela é um serviço que funciona sobre a internet, surgido no início dos anos 1990",
+   "fonte": "Roteiro Dia 3, Informática 1",
+   "assunto": "World Wide Web — serviço sobre a internet, não a própria internet"
+  },
+  {
+   "data": "09/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "A internet nasceu da ARPANET, rede criada no final dos anos 1960, e é uma rede mundial, pública e descentralizada, sem dono único nem servidor central",
+   "fonte": "Roteiro Dia 3, Informática 1",
+   "assunto": "Origem da internet — ARPANET, final dos anos 1960"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "O civilmente identificado não será submetido a identificação criminal, salvo nas hipóteses previstas em lei",
+   "fonte": "CF, art. 5º, LVIII",
+   "assunto": "CF, art. 5º, LVIII — civilmente identificado não se submete a identificação criminal"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "A identificação criminal pode ocorrer quando o documento apresentar rasura ou indício de falsificação, for insuficiente para identificar cabalmente o indiciado ou houver documentos distintos com informações conflitantes entre si",
+   "fonte": "Lei nº 12.037/2009, art. 3º, I a III",
+   "assunto": "Lei 12.037/2009, art. 3º — hipóteses de identificação criminal"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "A retenção de documento de identificação pessoal é contravenção penal, punida com prisão simples de 1 a 3 meses ou multa",
+   "fonte": "Lei nº 5.553/1968, arts. 1º a 3º",
+   "assunto": "Lei 5.553/1968 — reter documento de identidade é contravenção (1 a 3 meses ou multa)"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "A prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei",
+   "fonte": "CF, art. 5º, XLII",
+   "assunto": "CF, art. 5º, XLII — racismo é crime inafiançável e imprescritível"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Discriminação racial é qualquer distinção, exclusão, restrição ou preferência baseada em raça, cor, descendência ou origem nacional ou étnica, com o objetivo ou o efeito de anular ou restringir direitos em igualdade de condições",
+   "fonte": "Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial, art. 1º (Decreto nº 65.810/1969)",
+   "assunto": "Convenção, art. 1º — definição de discriminação racial"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Os Estados Partes da Convenção devem declarar puníveis por lei a difusão de ideias baseadas na superioridade racial e o incitamento à discriminação racial, bem como declarar ilegais as organizações racistas",
+   "fonte": "Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial, art. 4º (Decreto nº 65.810/1969)",
+   "assunto": "Convenção, art. 4º — punir propaganda racista e organizações racistas"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Dirigir sob a influência de álcool ou de qualquer outra substância psicoativa que determine dependência é infração gravíssima, com multa multiplicada por dez e suspensão do direito de dirigir por 12 meses",
+   "fonte": "CTB, art. 165",
+   "assunto": "CTB, art. 165 — dirigir sob influência de álcool (gravíssima, multa 10x, suspensão 12 meses)"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Nas rodovias de pista dupla, a velocidade máxima permitida é de 110 km/h para automóveis, camionetas, caminhonetes e motocicletas",
+   "fonte": "CTB, art. 61, § 1º, II, a",
+   "assunto": "CTB, art. 61, § 1º, II, a — 110 km/h em rodovia de pista dupla"
+  },
+  {
+   "data": "10/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "O condutor deve manter acesos os faróis do veículo, utilizando luz baixa, durante a noite e durante o dia nos túneis de iluminação pública e nas rodovias",
+   "fonte": "CTB, art. 40, I",
+   "assunto": "CTB, art. 40, I — farol em luz baixa à noite, em túneis e rodovias"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "No crime tentado, a pena é diminuída de um a dois terços, salvo disposição em contrário",
+   "fonte": "CP, art. 14, parágrafo único",
+   "assunto": "CP, art. 14, parágrafo único — tentativa, pena diminuída de 1/3 a 2/3"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "Não há crime quando o agente pratica o fato em estado de necessidade, em legítima defesa, em estrito cumprimento de dever legal ou no exercício regular de direito",
+   "fonte": "CP, art. 23",
+   "assunto": "CP, art. 23 — excludentes de ilicitude (4 hipóteses)"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "Matar alguém é homicídio simples, punido com reclusão de 6 a 20 anos",
+   "fonte": "CP, art. 121, caput",
+   "assunto": "CP, art. 121 — homicídio simples, reclusão de 6 a 20 anos"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Ninguém poderá ser preso senão em flagrante delito ou por ordem escrita e fundamentada da autoridade judiciária competente",
+   "fonte": "CPP, art. 283",
+   "assunto": "CPP, art. 283 — prisão só em flagrante ou por ordem judicial fundamentada"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Qualquer do povo poderá prender quem for encontrado em flagrante delito, e as autoridades policiais e seus agentes deverão fazê-lo",
+   "fonte": "CPP, art. 301",
+   "assunto": "CPP, art. 301 — qualquer do povo pode prender em flagrante"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Após a prisão em flagrante, o preso deve ser apresentado ao juiz em audiência de custódia em até 24 horas",
+   "fonte": "CPP, art. 310, § 4º",
+   "assunto": "CPP, art. 310, § 4º — audiência de custódia em até 24 horas"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "A Polícia Rodoviária Federal destina-se ao patrulhamento ostensivo das rodovias, ferrovias e hidrovias federais, ressalvadas as competências das Forças Armadas",
+   "fonte": "CF, art. 144, § 2º (texto novo da EC nº 142/2026)",
+   "assunto": "CF, art. 144, § 2º (EC 142/2026) — PRF em rodovias, ferrovias e hidrovias federais"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "Ninguém será considerado culpado até o trânsito em julgado de sentença penal condenatória",
+   "fonte": "CF, art. 5º, LVII",
+   "assunto": "CF, art. 5º, LVII — presunção de inocência (culpado só após o trânsito em julgado)"
+  },
+  {
+   "data": "11/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "A casa é asilo inviolável do indivíduo, e ninguém nela pode penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, para prestar socorro, ou por determinação judicial, durante o dia",
+   "fonte": "CF, art. 5º, XI",
+   "assunto": "CF, art. 5º, XI — inviolabilidade do domicílio"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "A Administração Pública direta e indireta, de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios, obedecerá aos princípios da legalidade, impessoalidade, moralidade, publicidade e eficiência",
+   "fonte": "CF, art. 37, caput",
+   "assunto": "CF, art. 37, caput — princípios LIMPE"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "A publicidade dos atos, programas, obras, serviços e campanhas dos órgãos públicos não pode conter nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades ou servidores públicos",
+   "fonte": "CF, art. 37, § 1º",
+   "assunto": "CF, art. 37, § 1º — vedada promoção pessoal na publicidade oficial"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "A Administração indireta compreende as autarquias, as fundações públicas, as empresas públicas e as sociedades de economia mista",
+   "fonte": "Decreto-Lei nº 200/1967, art. 4º, II",
+   "assunto": "Administração indireta — autarquias, fundações, empresas públicas e sociedades de economia mista"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Qualquer interessado poderá apresentar pedido de acesso a informações a órgãos e entidades públicas por qualquer meio legítimo, devendo o pedido conter a identificação do requerente e a especificação da informação requerida",
+   "fonte": "Lei nº 12.527/2011 (LAI), art. 10",
+   "assunto": "LAI, art. 10 — pedido de acesso por qualquer meio legítimo"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Ser assíduo e frequente ao serviço é um dos deveres fundamentais do servidor público",
+   "fonte": "Decreto nº 1.171/1994, Anexo (Código de Ética), deveres fundamentais",
+   "assunto": "Decreto 1.171/1994 — ser assíduo e frequente ao serviço é dever do servidor"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Em todos os órgãos e entidades da Administração Pública Federal deverá ser criada uma Comissão de Ética, encarregada de orientar e aconselhar sobre a ética profissional do servidor, no tratamento com as pessoas e com o patrimônio público",
+   "fonte": "Decreto nº 1.171/1994, Anexo, XVI",
+   "assunto": "Decreto 1.171/1994, XVI — Comissão de Ética orienta e aconselha sobre ética profissional"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "Os Estados podem ser incorporados entre si, subdivididos ou desmembrados para se anexarem a outros, ou formarem novos Estados ou Territórios Federais, mediante aprovação da população diretamente interessada, por plebiscito, e do Congresso Nacional, por lei complementar",
+   "fonte": "CF, art. 18, § 3º",
+   "assunto": "CF, art. 18, § 3º — criar Estado exige plebiscito e lei complementar"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "É vedada a divisão do Distrito Federal em Municípios, e ele se rege por lei orgânica, com as competências legislativas reservadas aos Estados e aos Municípios",
+   "fonte": "CF, art. 32, caput",
+   "assunto": "CF, art. 32 — DF não se divide em Municípios, rege-se por lei orgânica"
+  },
+  {
+   "data": "12/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "É vedado à União, aos Estados, ao Distrito Federal e aos Municípios estabelecer cultos religiosos ou igrejas, subvencioná-los, embaraçar-lhes o funcionamento ou manter com eles relações de dependência ou aliança",
+   "fonte": "CF, art. 19, I",
+   "assunto": "CF, art. 19, I — vedado aos entes estabelecer cultos religiosos (Estado laico)"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Ninguém será submetido a tortura nem a tratamento ou castigo cruel, desumano ou degradante",
+   "fonte": "Declaração Universal dos Direitos Humanos, art. 5º",
+   "assunto": "DUDH, art. 5º — ninguém será submetido a tortura ou tratamento cruel"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Pelo Pacto de São José da Costa Rica, ninguém pode ser privado de sua liberdade física, salvo pelas causas e nas condições previamente fixadas pelas Constituições políticas dos Estados Partes ou pelas leis de acordo com elas promulgadas",
+   "fonte": "Convenção Americana sobre Direitos Humanos (Decreto nº 678/1992), art. 7º, item 2",
+   "assunto": "Pacto de São José, art. 7º — ninguém pode ser privado da liberdade física salvo nas hipóteses legais"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "A todos, no âmbito judicial e administrativo, são assegurados a razoável duração do processo e os meios que garantam a celeridade de sua tramitação",
+   "fonte": "CF/1988, art. 5º, LXXVIII",
+   "assunto": "CF, art. 5º, LXXVIII — razoável duração do processo"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "“Por que” separado é usado em perguntas e significa “por qual motivo”; “porque” junto é conjunção e significa “pois”; “porquê” com acento é substantivo e significa “o motivo”; e “por quê” no fim da frase leva acento",
+   "fonte": "gramática normativa (emprego dos porquês)",
+   "assunto": "Porquês — “por que”, “porque”, “porquê” e “por quê” (4 formas)"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "Não se usa o acento grave antes de palavras masculinas, antes de verbo no infinitivo e antes de pronomes pessoais: “a ele”, “a partir de” e “a pé” não levam crase",
+   "fonte": "gramática normativa (emprego do sinal indicativo de crase)",
+   "assunto": "Crase — proibida antes de palavra masculina, de verbo e de pronome pessoal"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "O verbo “assistir” com sentido de presenciar é transitivo indireto e exige a preposição “a” (“assistir ao jogo”); com sentido de ajudar, é transitivo direto (“assistir o ferido”)",
+   "fonte": "gramática normativa (regência verbal — verbo assistir)",
+   "assunto": "Regência verbal — “assistir” no sentido de presenciar exige “a”"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "O DNS é o sistema que traduz nomes de domínio, como www.exemplo.com, em endereços IP, permitindo que o navegador encontre o servidor do site",
+   "fonte": "roteiro Dia 3 (Informática 1 — conceito de internet e intranet)",
+   "assunto": "DNS — traduz nomes de domínio em endereços IP"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "Phishing é uma fraude de engenharia social: o criminoso se passa por uma instituição confiável e envia uma mensagem com link falso para roubar senhas e dados bancários, e o elo fraco é a pessoa, não o computador",
+   "fonte": "roteiro Dia 12 (Informática 4 — conceitos de proteção e segurança)",
+   "assunto": "Phishing — fraude de engenharia social com link falso para roubar dados"
+  },
+  {
+   "data": "13/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "No modelo SaaS (Software como Serviço), o software é usado pronto pelo navegador, normalmente por assinatura, e o provedor gerencia tudo, da infraestrutura à aplicação",
+   "fonte": "roteiro Dia 15 (Informática 5 — computação na nuvem, modelo NIST)",
+   "assunto": "Nuvem — SaaS, software pronto pelo navegador, provedor gerencia tudo"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Organização criminosa é a associação de 4 ou mais pessoas, estruturalmente ordenada e com divisão de tarefas, para obter vantagem de qualquer natureza mediante infrações penais com pena máxima superior a 4 anos",
+   "fonte": "Vade Mecum, Parte I (Lei nº 12.850/2013, art. 1º, § 1º)",
+   "assunto": "Lei 12.850/2013, art. 1º, § 1º — organização criminosa (4+ pessoas, pena máxima superior a 4 anos)"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Quem adquire, guarda ou porta droga para consumo pessoal é submetido a advertência sobre os efeitos das drogas, prestação de serviços à comunidade e medida educativa de comparecimento a programa ou curso educativo, sem pena privativa de liberdade",
+   "fonte": "Vade Mecum, Parte I (Lei nº 11.343/2006, art. 28)",
+   "assunto": "Lei 11.343/2006, art. 28 — porte para consumo pessoal (advertência, serviços, medida educativa)"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Possuir ou manter sob sua guarda arma de fogo, acessório ou munição de uso permitido, em desacordo com a lei, no interior da residência ou no local de trabalho, é crime punido com detenção de 1 a 3 anos e multa",
+   "fonte": "Vade Mecum, Parte I (Lei nº 10.826/2003, art. 12)",
+   "assunto": "Lei 10.826/2003, art. 12 — posse irregular de arma de fogo (detenção de 1 a 3 anos e multa)"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Pela Convenção, os Estados Partes condenam a discriminação racial e comprometem-se a adotar, por todos os meios apropriados e sem demora, uma política para eliminar a discriminação racial em todas as suas formas",
+   "fonte": "Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial (Decreto nº 65.810/1969), art. 2º",
+   "assunto": "Convenção, art. 2º — Estados devem adotar política para eliminar a discriminação racial"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "A Constituição determina que a lei punirá qualquer discriminação atentatória dos direitos e liberdades fundamentais",
+   "fonte": "CF/1988, art. 5º, XLI",
+   "assunto": "CF, art. 5º, XLI — a lei punirá qualquer discriminação atentatória de direitos fundamentais"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Para o Estatuto da Igualdade Racial, “população negra” é o conjunto de pessoas que se autodeclaram pretas e pardas, conforme o quesito cor ou raça usado pelo IBGE, ou que adotam autodefinição análoga",
+   "fonte": "Lei nº 12.288/2010 (Estatuto da Igualdade Racial), art. 1º, parágrafo único, IV",
+   "assunto": "Lei 12.288/2010, art. 1º — população negra (pretas e pardas, por autodeclaração)"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Nas vias urbanas sem sinalização, a velocidade máxima permitida é de 80 km/h nas vias de trânsito rápido, 60 km/h nas vias arteriais, 40 km/h nas vias coletoras e 30 km/h nas vias locais",
+   "fonte": "Vade Mecum, Parte II (CTB, Lei nº 9.503/1997, art. 61, § 1º, I)",
+   "assunto": "CTB, art. 61 — velocidades máximas urbanas sem sinalização (80/60/40/30 km/h)"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "É obrigatório o uso do cinto de segurança para condutor e passageiros em todas as vias do território nacional, salvo em situações regulamentadas pelo Contran",
+   "fonte": "Vade Mecum, Parte II (CTB, Lei nº 9.503/1997, art. 65)",
+   "assunto": "CTB, art. 65 — cinto de segurança obrigatório para condutor e passageiros"
+  },
+  {
+   "data": "14/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Transitar em velocidade superior à máxima permitida em até 20% é infração média; acima de 20% até 50%, é grave; acima de 50%, é gravíssima, com multa multiplicada por 3 e suspensão do direito de dirigir",
+   "fonte": "Vade Mecum, Parte II (CTB, Lei nº 9.503/1997, art. 218, I a III)",
+   "assunto": "CTB, art. 218 — excesso de velocidade: até 20% média, até 50% grave, acima de 50% gravíssima"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "A pena de reclusão deve ser cumprida em regime fechado, semi-aberto ou aberto, e a pena de detenção, em regime semi-aberto ou aberto, salvo necessidade de transferência a regime fechado",
+   "fonte": "Vade Mecum, Parte I (CP, art. 33, caput)",
+   "assunto": "CP, art. 33 — reclusão em regime fechado, semi-aberto ou aberto; detenção em semi-aberto ou aberto"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "O crime é doloso quando o agente quis o resultado ou assumiu o risco de produzi-lo, e é culposo quando deu causa ao resultado por imprudência, negligência ou imperícia, e o crime culposo só é punível quando a lei prevê expressamente essa modalidade",
+   "fonte": "Vade Mecum, Parte I (CP, art. 18)",
+   "assunto": "CP, art. 18 — dolo (quis ou assumiu o risco) x culpa (imprudência, negligência ou imperícia)"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "Entende-se em legítima defesa quem, usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente, a direito seu ou de outrem",
+   "fonte": "Vade Mecum, Parte I (CP, art. 25)",
+   "assunto": "CP, art. 25 — legítima defesa (meios necessários, agressão injusta atual ou iminente)"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Ninguém poderá ser preso senão em flagrante delito ou por ordem escrita e fundamentada da autoridade judiciária competente, ou ainda em decorrência de sentença condenatória transitada em julgado, prisão temporária ou prisão preventiva",
+   "fonte": "Vade Mecum, Parte I (CPP, art. 283)",
+   "assunto": "CPP, art. 283 — prisão só em flagrante ou por ordem escrita e fundamentada"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Considera-se em flagrante delito quem está cometendo a infração penal, acaba de cometê-la, é perseguido logo após em situação que faça presumir ser autor da infração, ou é encontrado logo depois com instrumentos, armas, objetos ou papéis que façam presumir ser ele o autor",
+   "fonte": "Vade Mecum, Parte I (CPP, art. 302)",
+   "assunto": "CPP, art. 302 — hipóteses de flagrante (próprio, impróprio e presumido)"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "A prisão preventiva pode ser decretada como garantia da ordem pública, da ordem econômica, por conveniência da instrução criminal ou para assegurar a aplicação da lei penal, quando houver prova da existência do crime e indício suficiente de autoria e de perigo gerado pelo estado de liberdade do imputado",
+   "fonte": "Vade Mecum, Parte I (CPP, art. 312)",
+   "assunto": "CPP, art. 312 — requisitos da prisão preventiva (ordem pública, ordem econômica, instrução, aplicação da lei)"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "Ninguém será obrigado a fazer ou deixar de fazer alguma coisa senão em virtude de lei",
+   "fonte": "texto oficial da CF/1988 (Planalto) e Vade Mecum, Parte I (CF, art. 5º, II)",
+   "assunto": "CF, art. 5º, II — princípio da legalidade (ninguém é obrigado senão em virtude de lei)"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "São invioláveis a intimidade, a vida privada, a honra e a imagem das pessoas, assegurado o direito a indenização pelo dano material ou moral decorrente de sua violação",
+   "fonte": "texto oficial da CF/1988 (Planalto) e Vade Mecum, Parte I (CF, art. 5º, X)",
+   "assunto": "CF, art. 5º, X — intimidade, vida privada, honra e imagem são invioláveis"
+  },
+  {
+   "data": "15/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "A segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio, em regime de cooperação federativa, por meio de ações integradas e descentralizadas dos órgãos da União, dos Estados, do Distrito Federal e dos Municípios",
+   "fonte": "CF/1988, art. 144, caput, com a redação da Emenda Constitucional nº 142/2026",
+   "assunto": "CF, art. 144, caput (EC 142/2026) — segurança pública em regime de cooperação federativa"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "A posse ocorrerá no prazo de 30 dias contados da publicação do ato de provimento",
+   "fonte": "Vade Mecum, Parte I (Lei nº 8.112/1990, art. 13, § 1º)",
+   "assunto": "Lei 8.112/1990, art. 13, § 1º — posse em 30 dias da publicação do ato de provimento"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "São estáveis após 3 anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público",
+   "fonte": "texto oficial da CF/1988 (Planalto) e Vade Mecum, Parte I (CF, art. 41, caput)",
+   "assunto": "CF, art. 41 — estabilidade após 3 anos de efetivo exercício"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "As modalidades de licitação são pregão, concorrência, concurso, leilão e diálogo competitivo, apenas 5 modalidades, pois convite e tomada de preços foram extintos",
+   "fonte": "Vade Mecum, Parte I (Lei nº 14.133/2021, art. 28)",
+   "assunto": "Lei 14.133/2021, art. 28 — 5 modalidades de licitação (pregão, concorrência, concurso, leilão, diálogo competitivo)"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "São vedadas quaisquer exigências relativas aos motivos determinantes da solicitação de informações de interesse público, ou seja, o pedido de acesso à informação não precisa de motivação",
+   "fonte": "Vade Mecum, Parte I (Lei nº 12.527/2011, art. 10, § 3º)",
+   "assunto": "LAI, art. 10, § 3º — pedido de acesso sem exigência de motivação"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Conflito de interesses é a situação gerada pelo confronto entre interesses públicos e privados, que possa comprometer o interesse coletivo ou influenciar, de maneira imprópria, o desempenho da função pública",
+   "fonte": "Vade Mecum, Parte I (Lei nº 12.813/2013, art. 3º, I)",
+   "assunto": "Lei 12.813/2013, art. 3º, I — conflito de interesses (confronto entre interesse público e privado)"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "É vedada a nomeação de cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o 3º grau, para cargo em comissão ou função de confiança na administração pública federal",
+   "fonte": "Vade Mecum, Parte I (Decreto nº 7.203/2010, art. 3º)",
+   "assunto": "Decreto 7.203/2010, art. 3º — nepotismo vedado (parente até o 3º grau)"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O Brasil possui 5.570 municípios, distribuídos em 5 regiões — Norte, Nordeste, Centro-Oeste, Sudeste e Sul — e o Distrito Federal",
+   "fonte": "IBGE",
+   "assunto": "IBGE — Brasil tem 5.570 municípios em 5 regiões"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O Mercosul foi criado pelo Tratado de Assunção, de 26/03/1991, por Argentina, Brasil, Paraguai e Uruguai, e na prática se consolidou como uma união aduaneira ainda imperfeita, ganhando personalidade jurídica de direito internacional com o Protocolo de Ouro Preto, de 1994",
+   "fonte": "roteiro Dia 20 (Geopolítica 8 — a integração do Brasil ao processo de internacionalização da economia)",
+   "assunto": "Mercosul — Tratado de Assunção (26/03/1991), união aduaneira, Protocolo de Ouro Preto (1994)"
+  },
+  {
+   "data": "16/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "A organização político-administrativa da República Federativa do Brasil compreende a União, os Estados, o Distrito Federal e os Municípios, todos autônomos, e Brasília é a Capital Federal",
+   "fonte": "roteiro Dia 7 (Geopolítica 2 — Organização do Estado Brasileiro), conferido no texto oficial da CF/1988 (art. 18)",
+   "assunto": "CF, art. 18 — União, Estados, DF e Municípios, todos autônomos; Brasília é a Capital Federal"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Os direitos e garantias expressos na Constituição não excluem outros decorrentes do regime e dos princípios por ela adotados, ou dos tratados internacionais em que o Brasil seja parte",
+   "fonte": "CF/1988, art. 5º, § 2º",
+   "assunto": "CF, art. 5º, § 2º — cláusula de abertura: direitos não se esgotam no texto da Constituição"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Todo ser humano tem direito à vida, à liberdade e à segurança pessoal",
+   "fonte": "Declaração Universal dos Direitos Humanos, art. 3º",
+   "assunto": "DUDH, art. 3º — direito à vida, à liberdade e à segurança pessoal"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "A pena de morte não pode ser aplicada por delitos políticos, nem a quem, no momento do delito, era menor de 18 anos ou maior de 70 anos, nem a mulher em estado de gravidez",
+   "fonte": "Convenção Americana sobre Direitos Humanos, art. 4º, §§ 4º e 5º",
+   "assunto": "Convenção Americana, art. 4º — pena de morte vedada para menores de 18, maiores de 70 e gestantes"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "As palavras proparoxítonas são todas acentuadas, mas os ditongos abertos éi e ói das paroxítonas perderam o acento: escreve-se ideia, assembleia e jiboia, sem acento",
+   "fonte": "Novo Acordo Ortográfico (Decreto nº 6.583/2008)",
+   "assunto": "Ortografia — proparoxítonas sempre acentuadas; ideia e jiboia sem acento"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "Anáfora é a retomada de um termo já mencionado no texto, enquanto catáfora é a antecipação de um termo que só vai aparecer depois",
+   "fonte": "Verticalizado, Língua Portuguesa, item 4 (coesão textual)",
+   "assunto": "Coesão — anáfora retoma o já dito; catáfora antecipa o que vem depois"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "A oração subordinada adjetiva restritiva não leva vírgula, pois restringe o sentido do termo antecedente; a explicativa leva vírgula, pois apenas acrescenta uma informação",
+   "fonte": "Verticalizado, Língua Portuguesa, item 5 (estrutura morfossintática)",
+   "assunto": "Morfossintaxe — adjetiva restritiva sem vírgula; explicativa com vírgula"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "O vírus precisa de um arquivo ou programa hospedeiro e de uma ação do usuário para se espalhar, enquanto o worm se autorreplica e se espalha pela rede sozinho, sem hospedeiro e sem ação do usuário",
+   "fonte": "Verticalizado, Informática, item 4.1 (vírus, worms, phishing e pragas virtuais)",
+   "assunto": "Segurança — vírus precisa de hospedeiro; worm se espalha sozinho"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "O firewall é uma barreira que controla o tráfego que entra e sai da rede conforme regras definidas: ele filtra pacotes, mas não detecta nem remove vírus",
+   "fonte": "Verticalizado, Informática, item 4.2 (aplicativos para segurança)",
+   "assunto": "Segurança — firewall filtra o tráfego; não detecta nem remove vírus"
+  },
+  {
+   "data": "17/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "Na internet, o TCP divide os dados em pacotes e garante a entrega ordenada e confiável, com confirmação de recebimento, enquanto o UDP é mais rápido, mas não garante a entrega",
+   "fonte": "Verticalizado, Informática, item 1 (conceito de internet e intranet)",
+   "assunto": "Protocolos — TCP garante a entrega ordenada; UDP é mais rápido e não garante"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Considera-se criança, para os efeitos do ECA, a pessoa até 12 anos de idade incompletos, e adolescente aquela entre 12 e 18 anos de idade",
+   "fonte": "Lei nº 8.069/1990 (ECA), art. 2º",
+   "assunto": "ECA, art. 2º — criança até 12 anos incompletos; adolescente de 12 a 18 anos"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "A medida socioeducativa de internação deve ser reavaliada no máximo a cada 6 meses, tem prazo máximo de 3 anos e liberação compulsória aos 21 anos de idade",
+   "fonte": "Lei nº 8.069/1990 (ECA), art. 121, §§ 2º, 3º e 5º",
+   "assunto": "ECA, art. 121 — internação: revisão a cada 6 meses, máximo 3 anos, saída aos 21"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "A lei considerará crimes inafiançáveis e insuscetíveis de graça ou anistia a prática da tortura, o tráfico ilícito de entorpecentes e drogas afins, o terrorismo e os definidos como crimes hediondos",
+   "fonte": "CF, art. 5º, XLIII",
+   "assunto": "CF, art. 5º, XLIII — tortura, tráfico, terrorismo e hediondos: inafiançáveis"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Negar ou obstar emprego em empresa privada é crime punido com reclusão de 2 a 5 anos",
+   "fonte": "Lei nº 7.716/1989, art. 4º",
+   "assunto": "Lei 7.716/1989, art. 4º — negar emprego em empresa privada (reclusão de 2 a 5 anos)"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Praticar, induzir ou incitar a discriminação ou o preconceito de raça, cor, etnia, religião ou procedência nacional é crime punido com reclusão de 1 a 3 anos e multa",
+   "fonte": "Lei nº 7.716/1989, art. 20",
+   "assunto": "Lei 7.716/1989, art. 20 — praticar, induzir ou incitar a discriminação (1 a 3 anos)"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "O Estatuto da Igualdade Racial é destinado a garantir à população negra a efetivação da igualdade de oportunidades, a defesa dos direitos étnicos individuais, coletivos e difusos e o combate à discriminação e às demais formas de intolerância étnica",
+   "fonte": "Lei nº 12.288/2010, art. 1º",
+   "assunto": "Lei 12.288/2010, art. 1º — Estatuto da Igualdade Racial: igualdade de oportunidades"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Ao aproximar-se de qualquer tipo de cruzamento, o condutor deve demonstrar prudência especial, transitando em velocidade moderada, de forma que possa deter o veículo com segurança",
+   "fonte": "CTB, art. 44",
+   "assunto": "CTB, art. 44 — cruzamento: prudência especial e velocidade moderada"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Todo veículo automotor, articulado, reboque ou semi-reboque, para transitar na via, deverá ser licenciado anualmente pelo órgão executivo de trânsito do Estado",
+   "fonte": "CTB, art. 130",
+   "assunto": "CTB, art. 130 — licenciamento anual obrigatório do veículo"
+  },
+  {
+   "data": "18/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Conduzir veículo automotor com capacidade psicomotora alterada em razão da influência de álcool ou de outra substância psicoativa é crime, com pena de detenção de 6 meses a 3 anos, multa e suspensão ou proibição de obter habilitação",
+   "fonte": "CTB, art. 306",
+   "assunto": "CTB, art. 306 — dirigir com capacidade psicomotora alterada (6 meses a 3 anos)"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "É isento de pena o agente que, por doença mental ou desenvolvimento mental incompleto ou retardado, era, ao tempo da ação ou da omissão, inteiramente incapaz de entender o caráter ilícito do fato ou de determinar-se de acordo com esse entendimento",
+   "fonte": "CP, art. 26",
+   "assunto": "CP, art. 26 — inimputável: doença mental e incapacidade total de entender o ilícito"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "Os menores de 18 anos são penalmente inimputáveis, ficando sujeitos às normas estabelecidas na legislação especial",
+   "fonte": "CP, art. 27",
+   "assunto": "CP, art. 27 — menores de 18 anos são penalmente inimputáveis"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "A embriaguez, voluntária ou culposa, pelo álcool ou substância de efeitos análogos, não exclui a imputabilidade penal, e a emoção ou a paixão também não excluem",
+   "fonte": "CP, art. 28",
+   "assunto": "CP, art. 28 — embriaguez voluntária e emoção não excluem a imputabilidade"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Nos crimes de ação pública, o inquérito policial será iniciado de ofício, mediante requisição da autoridade judiciária ou do Ministério Público, ou a requerimento do ofendido ou de quem tiver qualidade para representá-lo",
+   "fonte": "CPP, art. 5º",
+   "assunto": "CPP, art. 5º — início do inquérito nos crimes de ação pública (de ofício, requisição ou requerimento)"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "A autoridade policial assegurará no inquérito o sigilo necessário à elucidação do fato ou exigido pelo interesse da sociedade",
+   "fonte": "CPP, art. 20",
+   "assunto": "CPP, art. 20 — sigilo do inquérito assegurado pela autoridade policial"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "Decretada a prisão preventiva, o órgão emissor da decisão deverá revisar a necessidade de sua manutenção a cada 90 dias",
+   "fonte": "CPP, art. 316, parágrafo único",
+   "assunto": "CPP, art. 316 — prisão preventiva revisada a cada 90 dias"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "O mandato do Presidente da República é de 4 anos, e a eleição é simultânea para Presidente e Vice-Presidente, no primeiro domingo de outubro, com segundo turno, se houver, no último domingo de outubro",
+   "fonte": "CF, art. 77 e art. 82",
+   "assunto": "CF, arts. 77 e 82 — mandato de 4 anos; eleição no 1º domingo de outubro"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "Em caso de impedimento do Presidente e do Vice-Presidente, ou vacância dos cargos, serão sucessivamente chamados ao exercício da Presidência o Presidente da Câmara dos Deputados, o do Senado Federal e o do Supremo Tribunal Federal",
+   "fonte": "CF, art. 80",
+   "assunto": "CF, art. 80 — linha sucessória: Câmara, Senado e STF"
+  },
+  {
+   "data": "19/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "A União poderá autorizar ou determinar o emprego da PRF, na forma da lei, para proteger bens, serviços e instalações federais, exceto os sob administração militar, para auxiliar os órgãos de segurança pública dos Estados e do Distrito Federal, quando solicitado pelos Governadores, e para cooperar com os órgãos do SUSP em caso de calamidade pública ou desastre",
+   "fonte": "CF, art. 144, § 2º-A (EC nº 142/2026)",
+   "assunto": "CF, art. 144, § 2º-A (EC 142/2026) — hipóteses de emprego da PRF (bens federais, auxílio aos Estados, calamidade)"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos respondem pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa",
+   "fonte": "CF, art. 37, § 6º",
+   "assunto": "CF, art. 37, § 6º — responsabilidade objetiva do Estado (direito de regresso em dolo ou culpa)"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "A demissão será aplicada, entre outros casos, ao servidor que praticar crime contra a administração pública, abandonar o cargo, for inassíduo habitual, praticar improbidade administrativa ou insubordinação grave em serviço",
+   "fonte": "Lei nº 8.112/1990, art. 132",
+   "assunto": "Lei 8.112/1990, art. 132 — demissão: crime contra a administração, abandono e improbidade"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "É proibido ao servidor valer-se do cargo para lograr proveito pessoal ou de outrem, em detrimento da dignidade da função pública",
+   "fonte": "Lei nº 8.112/1990, art. 117, IX",
+   "assunto": "Lei 8.112/1990, art. 117, IX — vedado valer-se do cargo para proveito pessoal"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "É dever fundamental do servidor público desempenhar, a tempo, as atribuições do cargo, função ou emprego público de que seja titular",
+   "fonte": "Decreto nº 1.171/1994, Anexo, Seção II, XIV, alínea a",
+   "assunto": "Decreto 1.171/1994, XIV, a — dever de desempenhar, a tempo, as atribuições do cargo"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "A nomeação de cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, inclusive, da autoridade nomeante, para cargo em comissão, de confiança ou função gratificada, viola a Constituição Federal",
+   "fonte": "Súmula Vinculante nº 13 do STF",
+   "assunto": "Súmula Vinculante 13 — nepotismo: parente até o 3º grau não pode ser nomeado"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "É vedado ao servidor permitir que perseguições, simpatias, antipatias, caprichos, paixões ou interesses de ordem pessoal interfiram no trato com o público, com os jurisdicionados administrativos ou com colegas hierarquicamente superiores ou inferiores",
+   "fonte": "Decreto nº 1.171/1994, Anexo, XV, “f”",
+   "assunto": "Decreto 1.171/1994, XV, “f” — vedado deixar interesses pessoais interferirem no trato com o público"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "Segundo o Censo 2022 do IBGE, o Brasil tem 203,1 milhões de habitantes, dos quais 87,4% vivem em áreas urbanas e 12,6% em áreas rurais",
+   "fonte": "IBGE, Censo 2022",
+   "assunto": "Censo 2022 — 203,1 milhões de habitantes; 87,4% em áreas urbanas"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O Sudeste é a região mais populosa do Brasil, com 84,84 milhões de habitantes, 41,8% da população do país, e São Paulo, com 44,41 milhões, é o estado mais populoso",
+   "fonte": "IBGE, Censo 2022",
+   "assunto": "Censo 2022 — Sudeste com 41,8% da população; São Paulo com 44,41 milhões"
+  },
+  {
+   "data": "20/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "A migração pendular é o deslocamento diário de ida e volta, sem mudança de residência, como o de quem mora em uma cidade e trabalha em outra",
+   "fonte": "Verticalizado, Geopolítica, item 5 (distribuição espacial da população e movimentos migratórios)",
+   "assunto": "Migração pendular — deslocamento diário, sem mudança de residência"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Todos são iguais perante a lei e têm direito, sem qualquer distinção, a igual proteção da lei, contra toda discriminação em violação à Declaração e contra qualquer incitamento a tal discriminação",
+   "fonte": "Declaração Universal dos Direitos Humanos, art. 7º",
+   "assunto": "DUDH, art. 7º — todos iguais perante a lei"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "A ação de grupos armados, civis ou militares, contra a ordem constitucional e o Estado Democrático constitui crime inafiançável e imprescritível",
+   "fonte": "CF/1988, art. 5º, XLIV",
+   "assunto": "CF, art. 5º, XLIV — ação de grupos armados é crime inafiançável e imprescritível"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "É assegurado aos presos o respeito à integridade física e moral",
+   "fonte": "CF/1988, art. 5º, XLIX",
+   "assunto": "CF, art. 5º, XLIX — presos têm direito ao respeito à integridade física e moral"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "“Senão” junto significa “caso contrário” ou “exceto”, como em “estude, senão reprova”; “se não” separado é a conjunção “se” seguida do advérbio “não”, como em “se não chover, irei”",
+   "fonte": "gramática normativa (senão x se não)",
+   "assunto": "“Senão” x “se não” — caso contrário x se + não"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "“Onde” indica o lugar em que se está, como em “onde você mora?”; “aonde” indica movimento, como em “aonde você vai?”",
+   "fonte": "gramática normativa (onde x aonde)",
+   "assunto": "“Onde” x “aonde” — lugar fixo x movimento"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "Não se separa o sujeito do verbo por vírgula, como em “Os candidatos aprovados, fizeram a prova”, que está errado",
+   "fonte": "gramática normativa (pontuação)",
+   "assunto": "Pontuação — não se separa sujeito e verbo por vírgula"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "O HTTPS é o HTTP com criptografia TLS/SSL e usa a porta 443, enquanto o HTTP usa a porta 80",
+   "fonte": "conceitos de internet e intranet (roteiro Dia 3)",
+   "assunto": "HTTPS — HTTP com TLS/SSL, porta 443 (HTTP: porta 80)"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "No backup incremental, copiam-se apenas os arquivos alterados desde o último backup, de qualquer tipo; no backup diferencial, copiam-se os alterados desde o último backup completo",
+   "fonte": "conceitos de proteção e segurança (roteiro Dia 12)",
+   "assunto": "Backup — incremental x diferencial"
+  },
+  {
+   "data": "21/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "Malware é o termo genérico para programas maliciosos, como vírus, worms e trojans, criados para danificar sistemas ou roubar dados",
+   "fonte": "Edital Verticalizado, Informática — conceitos de proteção e segurança",
+   "assunto": "Segurança — malware: programas maliciosos (vírus, worms, trojans)"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Organização criminosa é a associação de 4 ou mais pessoas, estruturalmente ordenada e com divisão de tarefas, para obter vantagem mediante infrações penais cujas penas máximas sejam superiores a 4 anos",
+   "fonte": "Vade Mecum, Parte I (Lei 12.850/2013)",
+   "assunto": "Lei 12.850/2013, art. 1º, § 1º — organização criminosa (4 ou mais pessoas, penas acima de 4 anos)"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Os crimes hediondos, a prática da tortura, o tráfico ilícito de entorpecentes e o terrorismo são insuscetíveis de anistia, graça, indulto e fiança",
+   "fonte": "Vade Mecum, Parte I (Lei 8.072/1990)",
+   "assunto": "Lei 8.072/1990, art. 2º — hediondos insuscetíveis de anistia, graça, indulto e fiança"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "O crime de abuso de autoridade só existe quando o agente age com a finalidade específica de prejudicar outrem ou beneficiar a si mesmo ou a terceiro, ou ainda por mero capricho ou satisfação pessoal",
+   "fonte": "Vade Mecum, Parte I (Lei 13.869/2019)",
+   "assunto": "Lei 13.869/2019, art. 1º, § 1º — abuso de autoridade (finalidade específica)"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Recusar, negar ou impedir a inscrição ou o ingresso de aluno em estabelecimento de ensino público ou privado de qualquer grau é crime punido com reclusão de 3 a 5 anos",
+   "fonte": "Lei nº 7.716/1989, art. 6º",
+   "assunto": "Lei 7.716/1989, art. 6º — recusar matrícula de aluno (3 a 5 anos)"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "É dever do Estado e da sociedade garantir a igualdade de oportunidades, reconhecendo a todo cidadão brasileiro, independentemente da etnia ou da cor da pele, o direito à participação na comunidade, especialmente nas atividades políticas, econômicas, empresariais, educacionais, culturais e esportivas",
+   "fonte": "Lei nº 12.288/2010, art. 2º",
+   "assunto": "Lei 12.288/2010, art. 2º — dever de garantir a igualdade de oportunidades"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Os Estados Partes comprometem-se a proibir e eliminar a discriminação racial e a garantir a cada um o direito à igualdade perante a lei, sem distinção de raça, cor ou origem nacional ou étnica",
+   "fonte": "Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial (Decreto 65.810/1969), art. 5º",
+   "assunto": "Convenção, art. 5º — igualdade perante a lei sem distinção de raça, cor ou origem"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "A circulação far-se-á pelo lado direito da via, admitindo-se as exceções devidamente sinalizadas",
+   "fonte": "Vade Mecum, Parte II (CTB)",
+   "assunto": "CTB, art. 29, I — circulação pelo lado direito da via"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Nas rodovias de pista simples, a velocidade máxima é de 100 km/h para automóveis, camionetas, caminhonetes e motocicletas, onde não houver sinalização regulamentadora",
+   "fonte": "CTB (Lei 9.503/1997), art. 61, § 1º, II, b",
+   "assunto": "CTB, art. 61, § 1º, II, b — 100 km/h em rodovia de pista simples (automóveis)"
+  },
+  {
+   "data": "22/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Dirigir veículo sem possuir Carteira Nacional de Habilitação, Permissão para Dirigir ou Autorização para Conduzir Ciclomotor é infração gravíssima, com multa multiplicada por 3 e apreensão do veículo",
+   "fonte": "CTB (Lei 9.503/1997), art. 162, I",
+   "assunto": "CTB, art. 162, I — dirigir sem CNH é infração gravíssima (multa 3x)"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "O resultado, de que depende a existência do crime, somente é imputável a quem lhe deu causa, e considera-se causa a ação ou omissão sem a qual o resultado não teria ocorrido",
+   "fonte": "CP, art. 13",
+   "assunto": "CP, art. 13 — relação de causalidade (causa é a ação sem a qual o resultado não ocorreria)"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "O agente que, voluntariamente, desiste de prosseguir na execução ou impede que o resultado se produza só responde pelos atos já praticados",
+   "fonte": "CP, art. 15",
+   "assunto": "CP, art. 15 — desistência voluntária e arrependimento eficaz"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Penal",
+   "fato": "O erro sobre elemento constitutivo do tipo legal de crime exclui o dolo, mas permite a punição por crime culposo, se previsto em lei",
+   "fonte": "CP, art. 20, caput",
+   "assunto": "CP, art. 20 — erro de tipo exclui o dolo (permite punição por culpa)"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "O inquérito policial deve ser concluído em 10 dias, se o indiciado estiver preso, ou em 30 dias, quando estiver solto",
+   "fonte": "Vade Mecum, Parte I (CPP)",
+   "assunto": "CPP, art. 10 — prazo do inquérito (10 dias preso, 30 dias solto)"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "A denúncia ou queixa conterá a exposição do fato criminoso com todas as suas circunstâncias, a qualificação do acusado, a classificação do crime e o rol das testemunhas",
+   "fonte": "Vade Mecum, Parte I (CPP)",
+   "assunto": "CPP, art. 41 — requisitos da denúncia ou queixa"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "tarde",
+   "disciplina": "Direito Processual Penal",
+   "fato": "A autoridade policial não poderá mandar arquivar autos de inquérito",
+   "fonte": "CPP, art. 17",
+   "assunto": "CPP, art. 17 — a polícia não pode mandar arquivar o inquérito"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "É inviolável o sigilo da correspondência e das comunicações telegráficas, de dados e das comunicações telefônicas, salvo, no último caso, por ordem judicial, para fins de investigação criminal ou instrução processual penal",
+   "fonte": "CF/1988, art. 5º, XII",
+   "assunto": "CF, art. 5º, XII — sigilo das comunicações; quebra do telefônico só por ordem judicial"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "Conceder-se-á habeas corpus sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção, por ilegalidade ou abuso de poder",
+   "fonte": "CF/1988, art. 5º, LXVIII",
+   "assunto": "CF, art. 5º, LXVIII — habeas corpus (liberdade de locomoção)"
+  },
+  {
+   "data": "23/12/2026",
+   "janela": "noite",
+   "disciplina": "Direito Constitucional",
+   "fato": "É livre a manifestação do pensamento, sendo vedado o anonimato",
+   "fonte": "CF/1988, art. 5º, IV",
+   "assunto": "CF, art. 5º, IV — livre manifestação do pensamento, vedado o anonimato"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "A investidura em cargo ou emprego público depende de aprovação prévia em concurso público de provas ou de provas e títulos, de acordo com a natureza e a complexidade do cargo ou emprego",
+   "fonte": "CF/1988, art. 37, II",
+   "assunto": "CF, art. 37, II — investidura em cargo público depende de concurso"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "São formas de provimento de cargo público a nomeação, a promoção, a readaptação, a reversão, o aproveitamento, a reintegração e a recondução",
+   "fonte": "Vade Mecum, Parte I (Lei 8.112/1990)",
+   "assunto": "Lei 8.112/1990, art. 8º — formas de provimento (7)"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direito Administrativo",
+   "fato": "Compete privativamente ao Presidente da República expedir decretos e regulamentos para a fiel execução das leis, que é o conteúdo do poder regulamentar",
+   "fonte": "CF/1988, art. 84, IV",
+   "assunto": "CF, art. 84, IV — poder regulamentar (decretos e regulamentos)"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, sem prejuízo da ação penal cabível",
+   "fonte": "CF/1988, art. 37, § 4º",
+   "assunto": "CF, art. 37, § 4º — improbidade (suspensão de direitos políticos, perda da função, indisponibilidade de bens)"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "É dever dos órgãos e entidades públicas promover, independentemente de requerimentos, a divulgação em local de fácil acesso de informações de interesse coletivo ou geral por eles produzidas ou custodiadas",
+   "fonte": "Vade Mecum, Parte I (Lei 12.527/2011)",
+   "assunto": "LAI, art. 8º — transparência ativa (divulgação sem requerimento)"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "tarde",
+   "disciplina": "Ética e Cidadania",
+   "fato": "O servidor público não poderá jamais desprezar o elemento ético de sua conduta e não terá que decidir somente entre o legal e o ilegal, mas principalmente entre o honesto e o desonesto",
+   "fonte": "Vade Mecum, Parte I (Decreto 1.171/1994)",
+   "assunto": "Decreto 1.171/1994, Anexo, II — decidir entre o honesto e o desonesto"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "A Zona Franca de Manaus foi criada pelo Decreto-Lei nº 288, de 1967, como área de livre comércio de importação e exportação com incentivos fiscais, administrada pela SUFRAMA",
+   "fonte": "Decreto-Lei nº 288/1967",
+   "assunto": "Zona Franca de Manaus — criada pelo Decreto-Lei 288/1967, administrada pela SUFRAMA"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "O BRICS é formado por Brasil, Rússia, Índia, China e África do Sul, realiza cúpulas desde 2009 e criou em 2014 o Novo Banco de Desenvolvimento, para financiar infraestrutura nos países do grupo",
+   "fonte": "roteiro Dia 20 (integração e internacionalização da economia)",
+   "assunto": "BRICS — membros fundadores e Novo Banco de Desenvolvimento (2014)"
+  },
+  {
+   "data": "24/12/2026",
+   "janela": "noite",
+   "disciplina": "Geopolítica",
+   "fato": "São 6 os biomas do IBGE: Amazônia, a maior, com cerca de 49% do território, Cerrado, com cerca de 24%, Mata Atlântica, Caatinga, Pampa e Pantanal, o menor; a Caatinga é o único bioma exclusivamente brasileiro",
+   "fonte": "roteiro Dia 21 (biomas, domínios e ecossistemas)",
+   "assunto": "Biomas do IBGE — 6 biomas (Amazônia ~49%, Caatinga só no Brasil)"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Toda pessoa tem capacidade para gozar os direitos e as liberdades estabelecidos na Declaração Universal dos Direitos Humanos, sem distinção de qualquer espécie, seja de raça, cor, sexo, língua, religião, opinião política ou de outra natureza, origem nacional ou social, riqueza, nascimento ou qualquer outra condição",
+   "fonte": "Declaração Universal dos Direitos Humanos, art. 2º",
+   "assunto": "DUDH, art. 2º — direitos sem distinção de raça, cor, sexo ou religião"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do poder público",
+   "fonte": "CF/1988, art. 5º, LXIX",
+   "assunto": "CF, art. 5º, LXIX — mandado de segurança (direito líquido e certo)"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "manhã",
+   "disciplina": "Direitos Humanos",
+   "fato": "A Constituição veda a pena de morte, admitindo-a somente em caso de guerra declarada, nos termos do art. 84, XIX",
+   "fonte": "CF/1988, art. 5º, XLVII, “a”",
+   "assunto": "CF, art. 5º, XLVII, “a” — pena de morte só em guerra declarada"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "“Mau” é adjetivo e antônimo de bom, como em “mau aluno”, enquanto “mal” é advérbio e antônimo de bem, como em “ele se saiu mal na prova”",
+   "fonte": "gramática normativa (classes de palavras — adjetivo x advérbio)",
+   "assunto": "“Mau” x “mal” — adjetivo (antônimo de bom) x advérbio (antônimo de bem)"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "“A fim de” indica finalidade, como em “Estudo a fim de passar no concurso”, enquanto “afim” é adjetivo e significa semelhante ou parente, como em “temos gostos afins”",
+   "fonte": "gramática normativa (a fim de x afim)",
+   "assunto": "“A fim de” x “afim” — finalidade x semelhante/parente"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "tarde",
+   "disciplina": "Língua Portuguesa",
+   "fato": "O verbo “haver” indica tempo decorrido, como em “Cheguei há duas horas”, enquanto a preposição “a” indica tempo futuro, como em “Saio daqui a duas horas”",
+   "fonte": "gramática normativa (há x a — tempo decorrido x tempo futuro)",
+   "assunto": "“Há” x “a” — tempo decorrido x tempo futuro"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "O endereço IPv4 tem 32 bits, como em 192.168.0.1, e o IPv6, criado para ampliar a quantidade de endereços disponíveis, tem 128 bits",
+   "fonte": "Edital Verticalizado, Informática — conceito de internet e intranet",
+   "assunto": "IPv4 x IPv6 — 32 bits x 128 bits"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "Na troca de e-mails, o SMTP envia as mensagens, enquanto o IMAP e o POP3 recebem as mensagens do servidor",
+   "fonte": "Edital Verticalizado, Informática — correio eletrônico",
+   "assunto": "Correio eletrônico — SMTP envia; IMAP e POP3 recebem"
+  },
+  {
+   "data": "25/12/2026",
+   "janela": "noite",
+   "disciplina": "Informática",
+   "fato": "O ransomware é um programa malicioso que criptografa os arquivos da vítima e exige o pagamento de um resgate para liberá-los",
+   "fonte": "Edital Verticalizado, Informática — conceitos de proteção e segurança (pragas virtuais)",
+   "assunto": "Segurança — ransomware criptografa arquivos e exige resgate"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Financiar ou custear a prática do tráfico de drogas ou de outros crimes da Lei de Drogas é crime punido com reclusão de 8 a 20 anos e multa",
+   "fonte": "Lei nº 11.343/2006, art. 36",
+   "assunto": "Lei 11.343/2006, art. 36 — financiar o tráfico: reclusão de 8 a 20 anos"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "Importar, exportar, produzir, vender ou transportar drogas, sem autorização, é tráfico, com pena de reclusão de 5 a 15 anos e multa",
+   "fonte": "Lei 11.343/2006, art. 33",
+   "assunto": "Lei 11.343/2006, art. 33 — tráfico de drogas: reclusão de 5 a 15 anos"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "manhã",
+   "disciplina": "Legislação Especial",
+   "fato": "É proibido o porte de arma de fogo em todo o território nacional, salvo para os casos previstos em legislação própria",
+   "fonte": "Lei nº 10.826/2003, art. 6º",
+   "assunto": "Lei 10.826/2003, art. 6º — porte de arma de fogo proibido (salvo exceções legais)"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "As medidas especiais tomadas com o único objetivo de assegurar o progresso adequado de certos grupos raciais ou étnicos não são consideradas discriminação racial, desde que não conduzam à manutenção de direitos separados e não prossigam após alcançados os seus objetivos",
+   "fonte": "Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial (Decreto nº 65.810/1969), art. 1º, § 4º",
+   "assunto": "Convenção, art. 1º, § 4º — medidas especiais (ações afirmativas) não são discriminação racial"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Com a Lei 14.532/2023, a injúria racial passou a ser equiparada ao racismo, com pena de reclusão de 2 a 5 anos e multa",
+   "fonte": "Lei 14.532/2023 (altera a Lei 7.716/1989, art. 20-A)",
+   "assunto": "Lei 14.532/2023 — injúria racial equiparada ao racismo (2 a 5 anos)"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "tarde",
+   "disciplina": "Combate ao Racismo Estrutural e Institucional",
+   "fato": "Recusar ou impedir acesso a estabelecimento comercial, negando-se a servir, atender ou receber cliente ou comprador, é crime punido com reclusão de 1 a 3 anos",
+   "fonte": "Lei nº 7.716/1989, art. 5º",
+   "assunto": "Lei 7.716/1989, art. 5º — recusar acesso a estabelecimento comercial (1 a 3 anos)"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "A cada infração cometida são computados 7 pontos para a gravíssima, 5 para a grave, 4 para a média e 3 para a leve",
+   "fonte": "CTB (Lei nº 9.503/1997), art. 259",
+   "assunto": "CTB, art. 259 — pontos por infração (gravíssima 7, grave 5, média 4, leve 3)"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "Os veículos destinados a socorro de incêndio e salvamento, os de polícia, os de fiscalização de trânsito e as ambulâncias, quando em serviço de urgência e identificados por alarme sonoro e iluminação vermelha intermitente, têm prioridade de trânsito",
+   "fonte": "CTB (Lei nº 9.503/1997), art. 29, VII",
+   "assunto": "CTB, art. 29, VII — veículos de emergência em serviço de urgência têm prioridade"
+  },
+  {
+   "data": "26/12/2026",
+   "janela": "noite",
+   "disciplina": "Legislação de Trânsito",
+   "fato": "A ultrapassagem de outro veículo deve ser feita pela esquerda, obedecida a sinalização e não havendo risco",
+   "fonte": "CTB (Lei 9.503/1997), art. 29, II",
+   "assunto": "CTB, art. 29, II — ultrapassagem deve ser feita pela esquerda"
   }
  ],
  "programacao": [
@@ -623,6 +1948,25 @@
     return '<option value="' + esc(d) + '">' + esc(d) + '</option>';
   }).join('');
 
+  var chipsBox = document.getElementById('chips');
+  function renderChips() {
+    var todos = [''].concat(disciplinas);
+    chipsBox.innerHTML = todos.map(function (d) {
+      var cor = d ? (cores[d] || '#7C3AED') : '#F97316';
+      var rotulo = d || 'Todas';
+      var ativo = filtro.value === d ? ' ativo' : '';
+      return '<button class="chip' + ativo + '" type="button" data-d="' + esc(d) + '"><span class="dot" style="background:' + cor + '"></span>' + esc(rotulo) + '</button>';
+    }).join('');
+  }
+  chipsBox.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    filtro.value = chip.getAttribute('data-d');
+    renderTrilha(); renderChips();
+    var alvo = document.querySelector('#trilha .no');
+    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
   function ordenar(a, b) {
     var d = parseData(a.data) - parseData(b.data);
     return d !== 0 ? d : (ordemJanela[a.janela] - ordemJanela[b.janela]);
@@ -685,7 +2029,7 @@
     return '<div class="flip' + (aberto ? ' open' : '') + '" data-id="' + esc(id) + '" tabindex="0" role="button" aria-label="Virar card: ' + esc(it.assunto) + '">' +
       '<div class="flip-inner">' +
       '<div class="face front' + (isHoje ? ' today' : '') + '"><div class="stripe" style="background:' + cor + '"></div>' +
-      '<div class="meta">' + esc(it.data) + ' · ' + esc(it.janela) + (isHoje ? ' · Hoje' : '') + '</div>' +
+      '<div class="meta">' + esc(it.janela) + (isHoje ? ' · Hoje' : '') + '</div>' +
       '<div class="assunto">' + esc(it.assunto) + '</div>' +
       '<div class="tap">Toque para virar</div></div>' +
       '<div class="face back' + (isHoje ? ' today' : '') + '"><div class="stripe" style="background:' + cor + '"></div>' +
@@ -756,7 +2100,7 @@
   var deckWin = null, deckIdx = 0;
   function renderDeck() {
     var w = deckWin;
-    document.getElementById('deckTitulo').textContent = w.disciplina + ' · ' + w.data + ' · ' + w.janela;
+    document.getElementById('deckTitulo').textContent = w.disciplina + ' · ' + w.janela;
     var area = document.getElementById('deckArea');
     area.innerHTML = w.cards.map(function (c, i) {
       return '<div class="deck-card" data-i="' + i + '" style="display:' + (i === deckIdx ? 'block' : 'none') + '">' + cardHTML(c, w.data === hojeStr()) + '</div>';
@@ -839,10 +2183,10 @@
     var hoje = document.querySelector('#trilha .no.hoje');
     if (hoje) hoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-  filtro.addEventListener('change', renderTrilha);
+  filtro.addEventListener('change', function () { renderTrilha(); renderChips(); });
   var resizeT;
   window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(syncHeights, 150); });
-  renderTrilha();
+  renderTrilha(); renderChips();
   var hojeNo = document.querySelector('#trilha .no.hoje');
   if (hojeNo) hojeNo.scrollIntoView({ block: 'center' });
   if ('serviceWorker' in navigator) {
